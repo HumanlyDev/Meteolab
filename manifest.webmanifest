@@ -1,0 +1,17 @@
+{
+  "name": "Meteolab — Greece Weather Observatory",
+  "short_name": "Meteolab",
+  "description": "Interactive meteorological observatory and scientific weather lab for Greece.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f4f8",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

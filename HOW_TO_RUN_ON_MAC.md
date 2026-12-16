@@ -6,39 +6,40 @@
 
 ## Recommended Way (Full Features via Local Server)
 
-Running via `localhost` ensures live weather data, search, map tiles, and location features all work properly.
+Running via `localhost` ensures live weather data, GPS location, PWA installability, search, and map tiles all work properly.
 
-1. **Unzip the folder** (if sent as a `.zip` file) so you have the `Meteolab` folder on your Desktop or in Downloads.
+1. **Unzip or clone the `Meteolab` folder** onto your Desktop or Documents.
 2. **Open Terminal:**
    - Press **Command (`⌘`) + Space**, type **`Terminal`**, and press **Enter**.
 3. **Go into the Meteolab folder:**
-   - Type `cd ` (make sure there is a **space** after `cd`), then **drag and drop the `Meteolab` folder** from Finder directly into the Terminal window, and press **Enter**.
-4. **Start the local web server:**
+   - Type `cd ` (with a **space** after `cd`), then **drag and drop the `Meteolab` folder** from Finder directly into Terminal, and press **Enter**.
+4. **Start the Meteolab local server:**
    - Paste or type this command and press **Enter**:
      ```bash
-     python3 -m http.server 8765
+     python3 serve.py --open
      ```
-   - *(Note: If port `8765` is busy, use `python3 -m http.server 8080` and open `http://localhost:8080` instead.)*
-5. **Open in Safari or Chrome:**
-   - Go to **`http://localhost:8765`** in your browser.
-6. **When finished:**
+   - *(It automatically opens `http://localhost:8765`, or the next free port if busy. You can also run `python3 -m http.server 8765`.)*
+5. **When finished:**
    - Return to Terminal and press **Control (`^`) + C** to stop the server.
 
 ---
 
-## Quick Controls Inside Meteolab
+## Quick Controls Inside Meteolab v2
 
-- **Timeline (`Now` → `+24h`):** Drag the bottom slider or click **Play (`▶`)** to view hourly weather changes over the next 24 hours.
+- **48-Hour Timeline (`Now` → `+48h`):** Drag the bottom slider, step `‹` / `›`, click **Play (`▶`)**, or switch playback speed (`1×` / `2×` / `4×`).
 - **Top-Right Bar:**
-  - **Map:** Show/hide the background map behind weather layers.
-  - **`kt | km/h`:** Switch wind speed units between knots and km/h.
-  - **Layers:** Toggle **Temperature**, **Wind**, **Clouds**, **Rain**, **Pressure** (isobars), and **Stations**, switch **Clean / Street / Sat** map styles, or switch **Dark / Light** mode.
-- **Inspect Any Point:** Click any station dot or anywhere on the map to see temperature, wind speed/direction, gusts, humidity, air pressure (`hPa`), cloud cover (`%`), and rain (`mm/h`).
-- **Search:** Type any city, place, or school (e.g., *DES School*) in the top-left search box.
+  - **Map (`M`):** Show/hide the background map behind weather layers.
+  - **Units (`U` / `°C`):** Cycle wind units (`kt`, `km/h`, `m/s`, `mph`, `Bf`) and switch `°C` / `°F`.
+  - **`EN | ΕΛ`:** Switch instantly between English and Greek.
+  - **`⚡` Extremes (`E`):** Jump to the warmest, coldest, windiest, or wettest station in Greece.
+  - **`⇄` Compare (`C`):** View up to 4 locations side-by-side.
+  - **Layers (`L`):** Jump to Greek regions, switch color fields (*Temp*, *Feels*, *Gusts*, *Humid*, *Fire*), toggle *Wind Barbs* & *Day/Night*, apply *Presets* (*Sailing*, *Storm*, *Fire*), measure distances, or save a PNG snapshot.
+  - **`?` Guide:** Open the in-app Greek Winds guide and keyboard shortcuts.
+- **Inspect Any Point:** Click any of the 64 stations or anywhere on the map to explore **Overview** (Dew Point, Wet-Bulb, Cloud Base, Fire Risk, Air Quality/Saharan Dust, Marine Waves, Activity Scores), **48h Interactive Chart**, and **7-Day & Astronomy**.
+- **Search (`/`):** Search in English, Greek, or Greeklish (e.g., *DES*, *Αθήνα*, *athina*), or paste coordinates like `37.8292, 23.8819`.
 
 ---
 
 ## Alternative (If `python3` Prompts to Install Developer Tools)
 
-If your Mac does not have `python3` set up yet and pops up a developer tools prompt, you can instead:
-- **Right-click `index.html` → Open With → Google Chrome (or Safari)** directly (most features work, though browser GPS location may require `localhost`).
+You can still right-click **`index.html` → Open With → Google Chrome (or Safari)** directly (all weather, search, charts, and offline Demo Mode work; browser GPS and PWA require `localhost`).
