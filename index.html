@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meteolab — Greece</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="map" aria-label="Greece weather map"></div>
+
+    <!-- Top-Left: Search + Dismissible Detail Card -->
+    <div class="map-overlay-tl">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          id="location-search-input"
+          class="search-input"
+          placeholder="Meteolab · Search Greece, school, or place…"
+          autocomplete="off"
+          aria-label="Search place, school, or city in Greece"
+        />
+        <div id="location-search-results" class="search-results hidden"></div>
+      </div>
+
+      <section id="detail-card" class="detail-card hidden" aria-live="polite">
+        <div class="detail-header">
+          <div>
+            <h2 id="detail-title">Location</h2>
+            <div id="detail-sub" class="detail-sub"></div>
+          </div>
+          <button type="button" id="detail-close" class="icon-close" aria-label="Close">&times;</button>
+        </div>
+        <div id="detail-body" class="detail-body"></div>
+      </section>
+    </div>
+
+    <!-- Top-Right: Map Toggle, Wind Unit, Layers Menu -->
+    <div class="map-overlay-tr">
+      <div class="control-bar">
+        <button type="button" id="btn-toggle-map" class="bar-btn active" title="Show or hide map behind temperature & wind">Map</button>
+
+        <div class="seg-group" role="group" aria-label="Wind speed unit">
+          <button type="button" id="unit-kt" class="seg-btn active" data-unit="kt">kt</button>
+          <button type="button" id="unit-kmh" class="seg-btn" data-unit="kmh">km/h</button>
+        </div>
+
+        <button type="button" id="btn-layers" class="bar-btn" aria-expanded="false" aria-controls="layers-menu">Layers</button>
+      </div>
+
+      <div id="layers-menu" class="layers-menu hidden" role="dialog" aria-label="Map and weather layers">
+        <div class="menu-row">
+          <span class="menu-label">Map style</span>
+          <div id="map-style-group" class="seg-group" role="group" aria-label="Map style">
+            <button type="button" class="seg-btn active" data-style="clean">Clean</button>
+            <button type="button" class="seg-btn" data-style="street">Street</button>
+            <button type="button" class="seg-btn" data-style="satellite">Sat</button>
+          </div>
+        </div>
+
+        <div class="menu-toggles">
+          <label class="menu-check" for="toggle-temp">
+            <input type="checkbox" id="toggle-temp" checked />
+            <span>Temperature</span>
+          </label>
+          <label class="menu-check" for="toggle-particles">
+            <input type="checkbox" id="toggle-particles" checked />
+            <span>Wind</span>
+          </label>
+          <label class="menu-check" for="toggle-clouds">
+            <input type="checkbox" id="toggle-clouds" checked />
+            <span>Clouds</span>
+          </label>
+          <label class="menu-check" for="toggle-rain">
+            <input type="checkbox" id="toggle-rain" checked />
+            <span>Rain</span>
+          </label>
+          <label class="menu-check" for="toggle-pressure">
+            <input type="checkbox" id="toggle-pressure" checked />
+            <span>Pressure</span>
+          </label>
+          <label class="menu-check" for="toggle-markers">
+            <input type="checkbox" id="toggle-markers" checked />
+            <span>Stations</span>
+          </label>
+        </div>
+
+        <div class="menu-actions">
+          <button type="button" id="btn-manual-pin" class="menu-btn">Pin on map</button>
+          <button type="button" id="btn-reset-view" class="menu-btn">Greece</button>
+          <button type="button" id="btn-theme" class="menu-btn">Dark</button>
+        </div>
+
+        <div class="menu-footer">
+          <span class="status-inline">
+            <span id="live-dot" class="live-dot loading" aria-hidden="true"></span>
+            <span id="status-text">Loading…</span>
+          </span>
+          <button type="button" id="btn-refresh" class="refresh-btn" title="Refresh weather" aria-label="Refresh weather">
+            <svg id="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="alert-banner" class="alert-banner hidden" role="status">
+      <span id="alert-message"></span>
+      <button type="button" id="alert-action" class="alert-action hidden"></button>
+      <button type="button" id="alert-close" class="icon-close" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- Bottom-Left (stacked): Rain Key -->
+    <aside class="map-key key-rain" aria-label="Rain intensity color key">
+      <div class="key-header">
+        <span>Rain</span>
+        <span>mm/h</span>
+      </div>
+      <div class="rain-key-bar"></div>
+      <div class="key-ticks">
+        <span>0.1</span>
+        <span>1</span>
+        <span>5</span>
+        <span>12+</span>
+      </div>
+    </aside>
+
+    <!-- Bottom-Left: Temperature Key -->
+    <aside class="map-key key-temp" aria-label="Temperature color key">
+      <div class="key-header">
+        <span>Temp</span>
+        <span>°C</span>
+      </div>
+      <div class="temp-key-bar"></div>
+      <div class="key-ticks">
+        <span>0°</span>
+        <span>10°</span>
+        <span>20°</span>
+        <span>30°+</span>
+      </div>
+    </aside>
+
+    <!-- Bottom-Center: Minimal 24h Forecast Slider -->
+    <div class="timeline-pill" role="region" aria-label="Forecast timeline">
+      <button type="button" id="btn-play-forecast" class="play-btn" title="Play forecast" aria-label="Play forecast">
+        <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="7,5 19,12 7,19" />
+        </svg>
+      </button>
+      <button type="button" id="forecast-label" class="forecast-label" title="Click to return to Now">Now</button>
+      <input
+        type="range"
+        id="forecast-slider"
+        class="timeline-slider"
+        min="0"
+        max="24"
+        step="1"
+        value="0"
+        aria-label="Forecast offset from present to +24 hours"
+      />
+      <span class="timeline-end">+24h</span>
+    </div>
+
+    <!-- Bottom-Right: Wind Speed Key -->
+    <aside class="map-key key-wind" aria-label="Wind speed color key">
+      <div class="key-header">
+        <span>Wind</span>
+        <span id="wind-key-unit">kt</span>
+      </div>
+      <div id="wind-key-swatches" class="wind-key-swatches"></div>
+      <div id="wind-key-ticks" class="key-ticks"></div>
+    </aside>
+
+    <!-- Bottom-Right: Locate Button (above Leaflet Zoom Control) -->
+    <div class="map-overlay-br">
+      <button type="button" id="btn-locate" class="locate-btn" title="Find my location" aria-label="Find my location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          <circle cx="12" cy="12" r="7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
