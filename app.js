@@ -108,6 +108,8 @@
     demoMode: false,
 
     detailTab: 'overview', // 'overview' | 'chart' | 'daily'
+    layersTab: 'layers', // 'layers' | 'settings'
+    detailMoreOpen: false,
     chartMode: 'temp', // 'temp' | 'wind' | 'rain' | 'pressure'
     helpTab: 'overview',
 
@@ -181,15 +183,19 @@
     overlayTR: document.querySelector('.map-overlay-tr'),
     overlayBR: document.querySelector('.map-overlay-br'),
     cursorProbe: document.getElementById('cursor-probe'),
-    keyRain: document.getElementById('key-rain'),
+    mapLegend: document.getElementById('map-legend'),
+    legendToggle: document.getElementById('legend-toggle'),
+    legendTitle: document.getElementById('legend-title'),
+    legendRows: document.getElementById('legend-rows'),
+    legendPrimaryRow: document.getElementById('legend-primary-row'),
+    legendWindRow: document.getElementById('legend-wind-row'),
+    legendRainRow: document.getElementById('legend-rain-row'),
     keyRainTitle: document.getElementById('key-rain-title'),
     keyRainUnit: document.getElementById('key-rain-unit'),
-    keyPrimary: document.getElementById('key-primary'),
     keyPrimaryTitle: document.getElementById('key-primary-title'),
     keyPrimaryUnit: document.getElementById('key-primary-unit'),
     primaryKeyBar: document.getElementById('primary-key-bar'),
     primaryKeyTicks: document.getElementById('primary-key-ticks'),
-    keyWind: document.getElementById('key-wind'),
     keyWindTitle: document.getElementById('key-wind-title'),
     windKeyUnit: document.getElementById('wind-key-unit'),
     windKeySwatches: document.getElementById('wind-key-swatches'),
@@ -218,9 +224,6 @@
     detailBody: document.getElementById('detail-body'),
 
     btnToggleMap: document.getElementById('btn-toggle-map'),
-    btnWindUnit: document.getElementById('btn-wind-unit'),
-    btnTempUnit: document.getElementById('btn-temp-unit'),
-    btnLang: document.getElementById('btn-lang'),
     btnExtremes: document.getElementById('btn-extremes'),
     btnCompareOpen: document.getElementById('btn-compare-open'),
     compareCount: document.getElementById('compare-count'),
@@ -233,6 +236,12 @@
     extremesBody: document.getElementById('extremes-body'),
 
     layersMenu: document.getElementById('layers-menu'),
+    layersTabs: document.getElementById('layers-tabs'),
+    layersPanelLayers: document.getElementById('layers-panel-layers'),
+    layersPanelSettings: document.getElementById('layers-panel-settings'),
+    langGroup: document.getElementById('lang-group'),
+    tempUnitGroup: document.getElementById('temp-unit-group'),
+    windUnitGroup: document.getElementById('wind-unit-group'),
     regionJumps: document.getElementById('region-jumps'),
     mapStyleGroup: document.getElementById('map-style-group'),
     primaryFieldGroup: document.getElementById('primary-field-group'),
@@ -269,15 +278,12 @@
     alertAction2: document.getElementById('alert-action-2'),
     alertClose: document.getElementById('alert-close'),
 
-    btnStepPrev: document.getElementById('btn-step-prev'),
     btnPlayForecast: document.getElementById('btn-play-forecast'),
     playIcon: document.getElementById('play-icon'),
-    btnStepNext: document.getElementById('btn-step-next'),
     forecastLabel: document.getElementById('forecast-label'),
     forecastSlider: document.getElementById('forecast-slider'),
     timelineEvents: document.getElementById('timeline-events'),
     btnPlaySpeed: document.getElementById('btn-play-speed'),
-    timelineEnd: document.getElementById('timeline-end'),
 
     btnZen: document.getElementById('btn-zen'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
@@ -314,9 +320,7 @@
     el.overlayTL,
     el.overlayTR,
     el.overlayBR,
-    el.keyRain,
-    el.keyPrimary,
-    el.keyWind,
+    el.mapLegend,
     el.timelinePill,
     el.alertBanner,
     el.compareDrawer,
@@ -1432,14 +1436,34 @@
     el.locationSearchInput.placeholder = tr('searchPlaceholder');
     el.btnToggleMap.textContent = tr('map');
     el.btnLayers.textContent = tr('layers');
-    el.btnLang.textContent = state.lang === 'el' ? 'ΕΛ' : 'EN';
-    el.btnWindUnit.textContent = D.getWindUnitLabel(state.windUnit);
-    el.btnTempUnit.textContent = `°${state.tempUnit}`;
+    el.legendTitle.textContent = tr('legendTitle');
     el.btnManualPin.textContent = state.manualPinMode ? tr('clickMapToPin') : tr('pinOnMap');
     el.btnMeasure.textContent = tr('measure');
     el.btnSnapshot.textContent = tr('snapshot');
     el.btnDemoMode.textContent = tr('demoMode');
+    el.btnZen.textContent = tr('zenModeBtn');
+    el.btnFullscreen.textContent = tr('fullscreenBtn');
     el.btnZenExit.textContent = tr('zenExit');
+
+    // Layers / Settings tabs
+    el.layersTabs.querySelectorAll('.detail-tab').forEach((btn) => {
+      const k = btn.getAttribute('data-ltab');
+      btn.textContent = tr(k === 'settings' ? 'tabSettings' : 'tabLayers');
+      btn.classList.toggle('active', k === state.layersTab);
+      btn.setAttribute('aria-selected', String(k === state.layersTab));
+    });
+    el.layersPanelLayers.classList.toggle('hidden', state.layersTab !== 'layers');
+    el.layersPanelSettings.classList.toggle('hidden', state.layersTab !== 'settings');
+
+    el.langGroup.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === state.lang);
+    });
+    el.tempUnitGroup.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-tunit') === state.tempUnit);
+    });
+    el.windUnitGroup.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-wunit') === state.windUnit);
+    });
 
     el.keyRainTitle.textContent = tr('rain');
     el.keyWindTitle.textContent = tr('wind');
@@ -1595,10 +1619,13 @@
   }
 
   function syncKeyVisibility() {
-    el.keyPrimary.classList.toggle('hidden', state.primaryField === 'off');
-    el.keyWind.classList.toggle('hidden', !state.particlesVisible);
-    el.keyRain.classList.toggle('hidden', !state.rainVisible);
-    el.keyRain.classList.toggle('solo-bottom', state.primaryField === 'off');
+    const showPrimary = state.primaryField !== 'off';
+    const showWind = state.particlesVisible;
+    const showRain = state.rainVisible;
+    el.legendPrimaryRow.classList.toggle('hidden', !showPrimary);
+    el.legendWindRow.classList.toggle('hidden', !showWind);
+    el.legendRainRow.classList.toggle('hidden', !showRain);
+    el.mapLegend.classList.toggle('hidden', !showPrimary && !showWind && !showRain);
   }
 
   function applyTheme() {
@@ -2579,34 +2606,71 @@
       `;
     }
 
+    const freezingLevel = S.estimateFreezingLevelMeters(cur.temperature_2m, ctx.elevation);
+
     el.detailBody.innerHTML = `
       ${badges.length ? `<div class="detail-badges">${badges.join('')}</div>` : ''}
-      <div class="detail-main">
-        <span class="detail-temp" style="color:${tempColor}">${D.formatTemp(cur.temperature_2m, state.tempUnit)}</span>
-        <span class="detail-wind-main">${wmo.icon} ${escapeHtml(wmo.label)}<br>${windPrimary} · ${compass} ${cur.wind_direction_10m}° (${bf.scale} Bf)</span>
+      <div class="detail-hero">
+        <div class="detail-hero-left">
+          <span class="detail-temp" style="color:${tempColor}">${D.formatTemp(cur.temperature_2m, state.tempUnit)}</span>
+          <span class="detail-cond">${wmo.icon} ${escapeHtml(wmo.label)} · ${escapeHtml(tr('feelsLike'))} ${D.formatTemp(cur.apparent_temperature, state.tempUnit)}</span>
+        </div>
+        <div class="detail-hero-right">
+          <div class="detail-wind-main">${windPrimary} · ${compass}</div>
+          <div class="detail-wind-sub">${cur.wind_direction_10m}° (${bf.scale} Bf) · ${escapeHtml(tr('gusts'))} ${gusts}</div>
+        </div>
       </div>
       ${digest ? `<div class="detail-digest">${escapeHtml(digest.summary)}</div>` : ''}
       ${jumpChips.length ? `<div class="quick-jump-row">${jumpChips.join('')}</div>` : ''}
-      <div class="metrics-grid">
-        <div class="metric-cell"><div class="metric-label"><span>${escapeHtml(tr('feelsLike'))}</span></div><div class="metric-val">${D.formatTemp(cur.apparent_temperature, state.tempUnit)}</div></div>
-        <div class="metric-cell"><div class="metric-label"><span>${escapeHtml(tr('gusts'))}</span><button type="button" class="info-dot" data-glossary="beaufort">ⓘ</button></div><div class="metric-val">${gusts}</div></div>
-        <div class="metric-cell"><div class="metric-label"><span>${escapeHtml(tr('dewPoint'))}</span><button type="button" class="info-dot" data-glossary="dewPoint">ⓘ</button></div><div class="metric-val">${D.formatTemp(dewPoint, state.tempUnit)} · ${escapeHtml(tr(S.getDewPointComfortKey(dewPoint)))}</div></div>
-        <div class="metric-cell"><div class="metric-label"><span>${escapeHtml(tr('wetBulb'))}</span><button type="button" class="info-dot" data-glossary="wetBulb">ⓘ</button></div><div class="metric-val">${D.formatTemp(wetBulb, state.tempUnit)} (${cur.relative_humidity_2m}%)</div></div>
-        <div class="metric-cell"><div class="metric-label"><span>${escapeHtml(tr('pressureMsl'))}</span><button type="button" class="info-dot" data-glossary="pressure">ⓘ</button></div><div class="metric-val">${D.formatPressure(cur.pressure_msl ?? cur.surface_pressure, state.pressureUnit)} ${tend.arrow}</div></div>
-        <div class="metric-cell"><div class="metric-label"><span>${escapeHtml(tr('cloudBase'))}</span><button type="button" class="info-dot" data-glossary="cloudBase">ⓘ</button></div><div class="metric-val">${Math.round(cur.cloud_cover ?? 0)}% · ${cloudBase != null ? `${cloudBase}m` : '--'}</div></div>
-        <div class="metric-cell"><div class="metric-label"><span>${escapeHtml(tr('rainRate'))}</span></div><div class="metric-val">${D.formatRain(cur.precipitation ?? 0)}${rainProb != null ? ` (${Math.round(rainProb)}%)` : ''}</div></div>
-        <div class="metric-cell"><div class="metric-label"><span>${escapeHtml(tr('fireRisk'))}</span><button type="button" class="info-dot" data-glossary="fireRisk">ⓘ</button></div><div class="metric-val" style="color:${fire.color}">${tr(fire.key)}${uvNow != null ? ` · UV ${uvNow.toFixed(1)}` : ''}</div></div>
+      <div class="core-grid">
+        <div class="core-tile">
+          <div class="core-tile-label"><span>${escapeHtml(tr('humidity'))}</span></div>
+          <div class="core-tile-val">${cur.relative_humidity_2m}%</div>
+          <div class="core-tile-sub">${escapeHtml(tr('dewPoint'))} ${D.formatTemp(dewPoint, state.tempUnit)} · ${escapeHtml(tr(S.getDewPointComfortKey(dewPoint)))}</div>
+        </div>
+        <div class="core-tile">
+          <div class="core-tile-label"><span>${escapeHtml(tr('pressureMsl'))}</span><button type="button" class="info-dot" data-glossary="pressure">ⓘ</button></div>
+          <div class="core-tile-val">${D.formatPressure(cur.pressure_msl ?? cur.surface_pressure, state.pressureUnit)} ${tend.arrow}</div>
+          <div class="core-tile-sub">${escapeHtml(tr('cloudCover'))} ${Math.round(cur.cloud_cover ?? 0)}%</div>
+        </div>
+        <div class="core-tile">
+          <div class="core-tile-label"><span>${escapeHtml(tr('rainRate'))}</span></div>
+          <div class="core-tile-val">${D.formatRain(cur.precipitation ?? 0)}</div>
+          <div class="core-tile-sub">${rainProb != null ? `${Math.round(rainProb)}%` : '—'}</div>
+        </div>
+        <div class="core-tile">
+          <div class="core-tile-label"><span>${escapeHtml(tr('fireRisk'))}</span><button type="button" class="info-dot" data-glossary="fireRisk">ⓘ</button></div>
+          <div class="core-tile-val" style="color:${fire.color}">${tr(fire.key)}</div>
+          <div class="core-tile-sub">${uvNow != null ? `UV ${uvNow.toFixed(1)}` : `${fire.tier}/5`}</div>
+        </div>
       </div>
-      ${aqiHtml}
-      ${marineHtml}
-      <div class="activities-grid">
-        ${activities.map((a) => `<span class="activity-chip ${a.tone}">${a.icon} ${escapeHtml(tr(a.key))}: <strong>${escapeHtml(tr(a.ratingKey))}</strong></span>`).join('')}
-      </div>
-      <div class="clothing-line">👕 <strong>${escapeHtml(tr('clothingTip'))}:</strong> ${escapeHtml(clothing)}</div>
-      ${nearestHtml}
+      ${aqiHtml || marineHtml ? `<div class="air-sea-row">${aqiHtml}${marineHtml}</div>` : ''}
+      <details class="detail-more" ${state.detailMoreOpen ? 'open' : ''}>
+        <summary class="detail-more-summary">${escapeHtml(tr('moreScienceActivities'))}</summary>
+        <div class="detail-more-body">
+          <div class="lab-grid">
+            <div class="lab-cell"><div class="lab-cell-label"><span>${escapeHtml(tr('dewPoint'))}</span><button type="button" class="info-dot" data-glossary="dewPoint">ⓘ</button></div><div class="lab-cell-val">${D.formatTemp(dewPoint, state.tempUnit)}</div></div>
+            <div class="lab-cell"><div class="lab-cell-label"><span>${escapeHtml(tr('wetBulb'))}</span><button type="button" class="info-dot" data-glossary="wetBulb">ⓘ</button></div><div class="lab-cell-val">${D.formatTemp(wetBulb, state.tempUnit)}</div></div>
+            <div class="lab-cell"><div class="lab-cell-label"><span>${escapeHtml(tr('cloudBase'))}</span><button type="button" class="info-dot" data-glossary="cloudBase">ⓘ</button></div><div class="lab-cell-val">${cloudBase != null ? `${cloudBase} m` : '--'}</div></div>
+            <div class="lab-cell"><div class="lab-cell-label"><span>${escapeHtml(tr('freezingLevel'))}</span><button type="button" class="info-dot" data-glossary="beaufort">ⓘ</button></div><div class="lab-cell-val">${freezingLevel != null ? `${freezingLevel} m` : '--'}</div></div>
+          </div>
+          ${nearestHtml}
+          <div class="activities-grid">
+            ${activities.map((a) => `<span class="activity-chip ${a.tone}">${a.icon} ${escapeHtml(tr(a.key))}: <strong>${escapeHtml(tr(a.ratingKey))}</strong></span>`).join('')}
+          </div>
+          <div class="clothing-line">👕 <strong>${escapeHtml(tr('clothingTip'))}:</strong> ${escapeHtml(clothing)}</div>
+        </div>
+      </details>
       ${extraNote}
       ${footerHtml}
     `;
+
+    const moreDetails = el.detailBody.querySelector('.detail-more');
+    if (moreDetails) {
+      moreDetails.addEventListener('toggle', () => {
+        state.detailMoreOpen = moreDetails.open;
+      });
+    }
 
     el.detailBody.querySelectorAll('[data-jump-step]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -3387,36 +3451,84 @@
   }
 
   // ==================== EVENT BINDINGS ====================
-  el.btnToggleMap.addEventListener('click', () => {
-    state.mapEnabled = !state.mapEnabled;
-    savePrefs();
-    applyBasemapState();
-  });
-
-  el.btnWindUnit.addEventListener('click', () => {
+  function cycleWindUnit() {
     const idx = WIND_UNITS_ORDER.indexOf(state.windUnit);
     state.windUnit = WIND_UNITS_ORDER[(idx + 1) % WIND_UNITS_ORDER.length];
     savePrefs();
     syncStaticLabels();
     renderKeys();
     renderAllDynamic();
-  });
+  }
 
-  el.btnTempUnit.addEventListener('click', () => {
+  function toggleTempUnit() {
     state.tempUnit = state.tempUnit === 'C' ? 'F' : 'C';
     savePrefs();
     syncStaticLabels();
     renderKeys();
     renderAllDynamic();
+  }
+
+  el.btnToggleMap.addEventListener('click', () => {
+    state.mapEnabled = !state.mapEnabled;
+    savePrefs();
+    applyBasemapState();
   });
 
-  el.btnLang.addEventListener('click', () => {
-    state.lang = state.lang === 'en' ? 'el' : 'en';
-    savePrefs();
-    syncStaticLabels();
-    renderKeys();
-    renderAllDynamic();
-    renderHelpModalBody();
+  el.layersTabs.querySelectorAll('.detail-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.layersTab = btn.getAttribute('data-ltab');
+      syncStaticLabels();
+    });
+  });
+
+  el.langGroup.querySelectorAll('.seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.lang = btn.getAttribute('data-lang');
+      savePrefs();
+      syncStaticLabels();
+      renderKeys();
+      renderAllDynamic();
+      renderHelpModalBody();
+    });
+  });
+
+  el.tempUnitGroup.querySelectorAll('.seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.tempUnit = btn.getAttribute('data-tunit');
+      savePrefs();
+      syncStaticLabels();
+      renderKeys();
+      renderAllDynamic();
+    });
+  });
+
+  el.windUnitGroup.querySelectorAll('.seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.windUnit = btn.getAttribute('data-wunit');
+      savePrefs();
+      syncStaticLabels();
+      renderKeys();
+      renderAllDynamic();
+    });
+  });
+
+  el.windKeyUnit.addEventListener('click', (e) => {
+    e.stopPropagation();
+    cycleWindUnit();
+  });
+
+  el.keyPrimaryUnit.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (state.primaryField === 'temp' || state.primaryField === 'feels') {
+      toggleTempUnit();
+    } else if (state.primaryField === 'gusts') {
+      cycleWindUnit();
+    }
+  });
+
+  el.legendToggle.addEventListener('click', () => {
+    const collapsed = el.mapLegend.classList.toggle('collapsed');
+    el.legendToggle.setAttribute('aria-expanded', String(!collapsed));
   });
 
   el.btnExtremes.addEventListener('click', (e) => {
@@ -3658,14 +3770,6 @@
     setForecastIndex(Number(e.target.value));
   });
   el.btnPlayForecast.addEventListener('click', () => setPlayState(!state.isPlaying));
-  el.btnStepPrev.addEventListener('click', () => {
-    if (state.isPlaying) setPlayState(false);
-    setForecastIndex((state.forecastIndex - 1 + D.FORECAST_STEPS) % D.FORECAST_STEPS);
-  });
-  el.btnStepNext.addEventListener('click', () => {
-    if (state.isPlaying) setPlayState(false);
-    setForecastIndex((state.forecastIndex + 1) % D.FORECAST_STEPS);
-  });
   el.btnPlaySpeed.addEventListener('click', () => {
     state.playSpeedIdx = (state.playSpeedIdx + 1) % PLAY_SPEEDS.length;
     el.btnPlaySpeed.textContent = `${PLAY_SPEEDS[state.playSpeedIdx]}×`;
@@ -3709,11 +3813,6 @@
     } else {
       document.exitFullscreen?.().catch(() => {});
     }
-  });
-
-  // Collapsible map keys
-  [el.keyRain, el.keyPrimary, el.keyWind].forEach((kEl) => {
-    kEl.addEventListener('click', () => kEl.classList.toggle('collapsed'));
   });
 
   el.detailClose.addEventListener('click', () => selectItem(null));
@@ -3925,7 +4024,7 @@
     } else if (key === 'm') {
       el.btnToggleMap.click();
     } else if (key === 'u') {
-      el.btnWindUnit.click();
+      cycleWindUnit();
     } else if (key === 'd') {
       const order = ['light', 'dark', 'auto'];
       state.themeMode = order[(order.indexOf(state.themeMode) + 1) % order.length];

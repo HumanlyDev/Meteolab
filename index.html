@@ -20,7 +20,7 @@
   <div id="app">
     <div id="map" aria-label="Greece weather map"></div>
 
-    <!-- Top-Left: Search, Favorites & 3-Tab Detail Card -->
+    <!-- Top-Left: Search, Favorites & Calm 3-Tab Detail Card -->
     <div class="map-overlay-tl">
       <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -66,22 +66,19 @@
         </div>
 
         <div id="detail-tabs" class="detail-tabs" role="tablist">
-          <button type="button" class="detail-tab active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
-          <button type="button" class="detail-tab" data-tab="chart" role="tab" aria-selected="false">48h Chart</button>
-          <button type="button" class="detail-tab" data-tab="daily" role="tab" aria-selected="false">7-Day &amp; Astro</button>
+          <button type="button" class="detail-tab active" data-tab="overview" role="tab" aria-selected="true">Now</button>
+          <button type="button" class="detail-tab" data-tab="chart" role="tab" aria-selected="false">48h</button>
+          <button type="button" class="detail-tab" data-tab="daily" role="tab" aria-selected="false">7-Day</button>
         </div>
 
         <div id="detail-body" class="detail-body"></div>
       </section>
     </div>
 
-    <!-- Top-Right: Controls, Extremes Popover & Layers Drawer -->
+    <!-- Top-Right: Clean 4-Control Bar + 2-Tab Layers/Settings Drawer -->
     <div class="map-overlay-tr">
       <div class="control-bar">
         <button type="button" id="btn-toggle-map" class="bar-btn active" title="Show or hide map background (M)">Map</button>
-        <button type="button" id="btn-wind-unit" class="bar-btn" title="Cycle wind unit (U)">kt</button>
-        <button type="button" id="btn-temp-unit" class="bar-btn" title="Switch °C / °F">°C</button>
-        <button type="button" id="btn-lang" class="bar-btn" title="English / Ελληνικά">EN</button>
         <button type="button" id="btn-extremes" class="bar-btn" title="Greece Extremes (E)" aria-expanded="false">⚡</button>
         <button type="button" id="btn-compare-open" class="bar-btn hidden" title="Compare locations (C)">⇄ <span id="compare-count">0</span></button>
         <button type="button" id="btn-layers" class="bar-btn" aria-expanded="false" aria-controls="layers-menu" title="Layers & Settings (L)">Layers</button>
@@ -97,157 +94,201 @@
         <div id="extremes-body" class="extremes-body"></div>
       </div>
 
-      <!-- Layers & Lab Controls Drawer -->
-      <div id="layers-menu" class="layers-menu hidden" role="dialog" aria-label="Map and weather layers">
-        <div class="menu-section">
-          <span class="menu-sec-label" data-i18n="secRegions">Regions</span>
-          <div id="region-jumps" class="chip-grid">
-            <button type="button" class="chip-btn active" data-region="greece">Greece</button>
-            <button type="button" class="chip-btn" data-region="attica">Attica</button>
-            <button type="button" class="chip-btn" data-region="aegean">Aegean</button>
-            <button type="button" class="chip-btn" data-region="crete">Crete</button>
-            <button type="button" class="chip-btn" data-region="ionian">Ionian</button>
-            <button type="button" class="chip-btn" data-region="north">North</button>
-          </div>
+      <!-- Unified 2-Tab Layers & Settings Drawer -->
+      <div id="layers-menu" class="layers-menu hidden" role="dialog" aria-label="Map layers and settings">
+        <div id="layers-tabs" class="detail-tabs layers-tabs" role="tablist">
+          <button type="button" class="detail-tab active" data-ltab="layers" role="tab" aria-selected="true">Layers</button>
+          <button type="button" class="detail-tab" data-ltab="settings" role="tab" aria-selected="false">Settings</button>
         </div>
 
-        <div class="menu-row">
-          <span class="menu-label" data-i18n="secMapStyle">Map style</span>
-          <div id="map-style-group" class="seg-group" role="group" aria-label="Map style">
-            <button type="button" class="seg-btn active" data-style="clean">Clean</button>
-            <button type="button" class="seg-btn" data-style="street">Street</button>
-            <button type="button" class="seg-btn" data-style="topo">Topo</button>
-            <button type="button" class="seg-btn" data-style="satellite">Sat</button>
+        <div id="layers-panel-layers" class="layers-panel">
+          <div class="menu-section">
+            <span class="menu-sec-label" data-i18n="secPrimaryField">Color field</span>
+            <div id="primary-field-group" class="seg-group seg-wrap" role="group" aria-label="Primary scalar field">
+              <button type="button" class="seg-btn active" data-field="temp">Temp</button>
+              <button type="button" class="seg-btn" data-field="feels">Feels</button>
+              <button type="button" class="seg-btn" data-field="gusts">Gusts</button>
+              <button type="button" class="seg-btn" data-field="humidity">Humid</button>
+              <button type="button" class="seg-btn" data-field="fire">Fire</button>
+              <button type="button" class="seg-btn" data-field="off">Off</button>
+            </div>
           </div>
-        </div>
 
-        <div class="menu-section">
-          <span class="menu-sec-label" data-i18n="secPrimaryField">Color field</span>
-          <div id="primary-field-group" class="seg-group seg-wrap" role="group" aria-label="Primary scalar field">
-            <button type="button" class="seg-btn active" data-field="temp">Temp</button>
-            <button type="button" class="seg-btn" data-field="feels">Feels</button>
-            <button type="button" class="seg-btn" data-field="gusts">Gusts</button>
-            <button type="button" class="seg-btn" data-field="humidity">Humid</button>
-            <button type="button" class="seg-btn" data-field="fire">Fire</button>
-            <button type="button" class="seg-btn" data-field="off">Off</button>
+          <div class="menu-section">
+            <span class="menu-sec-label" data-i18n="secOverlays">Weather layers</span>
+            <div class="menu-toggles">
+              <label class="menu-check" for="toggle-particles">
+                <input type="checkbox" id="toggle-particles" checked />
+                <span data-i18n="wind">Wind</span>
+              </label>
+              <label class="menu-check" for="toggle-clouds">
+                <input type="checkbox" id="toggle-clouds" checked />
+                <span data-i18n="clouds">Clouds</span>
+              </label>
+              <label class="menu-check" for="toggle-rain">
+                <input type="checkbox" id="toggle-rain" checked />
+                <span data-i18n="rain">Rain</span>
+              </label>
+              <label class="menu-check" for="toggle-pressure">
+                <input type="checkbox" id="toggle-pressure" checked />
+                <span data-i18n="pressure">Pressure</span>
+              </label>
+              <label class="menu-check" for="toggle-markers">
+                <input type="checkbox" id="toggle-markers" checked />
+                <span data-i18n="stations">Stations</span>
+              </label>
+            </div>
+
+            <details class="menu-details">
+              <summary class="menu-details-summary" data-i18n="advancedLayers">More layers</summary>
+              <div class="menu-toggles menu-details-body">
+                <label class="menu-check" for="toggle-barbs">
+                  <input type="checkbox" id="toggle-barbs" />
+                  <span data-i18n="barbs">Wind Barbs</span>
+                </label>
+                <label class="menu-check" for="toggle-terminator">
+                  <input type="checkbox" id="toggle-terminator" />
+                  <span data-i18n="terminator">Day/Night</span>
+                </label>
+                <label class="menu-check" for="toggle-probe">
+                  <input type="checkbox" id="toggle-probe" checked />
+                  <span data-i18n="probe">Cursor Probe</span>
+                </label>
+              </div>
+            </details>
           </div>
-        </div>
 
-        <div class="menu-section">
-          <span class="menu-sec-label" data-i18n="secOverlays">Weather layers</span>
-          <div class="menu-toggles">
-            <label class="menu-check" for="toggle-particles">
-              <input type="checkbox" id="toggle-particles" checked />
-              <span data-i18n="wind">Wind</span>
-            </label>
-            <label class="menu-check" for="toggle-barbs">
-              <input type="checkbox" id="toggle-barbs" />
-              <span data-i18n="barbs">Wind Barbs</span>
-            </label>
-            <label class="menu-check" for="toggle-clouds">
-              <input type="checkbox" id="toggle-clouds" checked />
-              <span data-i18n="clouds">Clouds</span>
-            </label>
-            <label class="menu-check" for="toggle-rain">
-              <input type="checkbox" id="toggle-rain" checked />
-              <span data-i18n="rain">Rain</span>
-            </label>
-            <label class="menu-check" for="toggle-pressure">
-              <input type="checkbox" id="toggle-pressure" checked />
-              <span data-i18n="pressure">Pressure</span>
-            </label>
-            <label class="menu-check" for="toggle-terminator">
-              <input type="checkbox" id="toggle-terminator" />
-              <span data-i18n="terminator">Day/Night</span>
-            </label>
-            <label class="menu-check" for="toggle-markers">
-              <input type="checkbox" id="toggle-markers" checked />
-              <span data-i18n="stations">Stations</span>
-            </label>
-            <label class="menu-check" for="toggle-probe">
-              <input type="checkbox" id="toggle-probe" checked />
-              <span data-i18n="probe">Cursor Probe</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="menu-section">
-          <span class="menu-sec-label" data-i18n="secPresets">Presets</span>
-          <div id="preset-group" class="chip-grid chip-4">
-            <button type="button" class="chip-btn active" data-preset="default">Default</button>
-            <button type="button" class="chip-btn" data-preset="sailing">Sailing</button>
-            <button type="button" class="chip-btn" data-preset="storm">Storm</button>
-            <button type="button" class="chip-btn" data-preset="fire">Fire</button>
-          </div>
-        </div>
-
-        <div class="menu-section menu-prefs">
-          <div class="menu-row">
-            <span class="menu-label" data-i18n="opacity">Opacity</span>
-            <div class="opacity-wrap">
-              <input type="range" id="slider-opacity" min="30" max="100" step="5" value="80" aria-label="Weather overlay opacity" />
-              <span id="opacity-val" class="opacity-val">80%</span>
+          <div class="menu-section">
+            <span class="menu-sec-label" data-i18n="secPresets">Presets</span>
+            <div id="preset-group" class="chip-grid chip-4">
+              <button type="button" class="chip-btn active" data-preset="default">Default</button>
+              <button type="button" class="chip-btn" data-preset="sailing">Sailing</button>
+              <button type="button" class="chip-btn" data-preset="storm">Storm</button>
+              <button type="button" class="chip-btn" data-preset="fire">Fire</button>
             </div>
           </div>
 
           <div class="menu-row">
-            <span class="menu-label" data-i18n="badges">Stations</span>
-            <div id="badges-group" class="seg-group">
-              <button type="button" class="seg-btn active" data-badges="auto">Auto</button>
-              <button type="button" class="seg-btn" data-badges="dots">Dots</button>
-              <button type="button" class="seg-btn" data-badges="pills">Pills</button>
+            <span class="menu-label" data-i18n="secMapStyle">Map style</span>
+            <div id="map-style-group" class="seg-group" role="group" aria-label="Map style">
+              <button type="button" class="seg-btn active" data-style="clean">Clean</button>
+              <button type="button" class="seg-btn" data-style="street">Street</button>
+              <button type="button" class="seg-btn" data-style="topo">Topo</button>
+              <button type="button" class="seg-btn" data-style="satellite">Sat</button>
             </div>
           </div>
 
-          <div class="menu-row">
-            <span class="menu-label" data-i18n="density">Wind flow</span>
-            <div id="density-group" class="seg-group">
-              <button type="button" class="seg-btn" data-density="low">Low</button>
-              <button type="button" class="seg-btn active" data-density="normal">Med</button>
-              <button type="button" class="seg-btn" data-density="high">High</button>
-            </div>
-          </div>
-
-          <div class="menu-row">
-            <span class="menu-label" data-i18n="palette">Palette</span>
-            <div id="palette-group" class="seg-group">
-              <button type="button" class="seg-btn active" data-palette="standard">Std</button>
-              <button type="button" class="seg-btn" data-palette="colorblind">Safe</button>
-            </div>
-          </div>
-
-          <div class="menu-row">
-            <span class="menu-label" data-i18n="pressureUnit">Pressure</span>
-            <div id="pressure-unit-group" class="seg-group">
-              <button type="button" class="seg-btn active" data-punit="hpa">hPa</button>
-              <button type="button" class="seg-btn" data-punit="inhg">inHg</button>
-              <button type="button" class="seg-btn" data-punit="mmhg">mmHg</button>
-            </div>
-          </div>
-
-          <div class="menu-row">
-            <span class="menu-label" data-i18n="distUnit">Distance</span>
-            <div id="dist-unit-group" class="seg-group">
-              <button type="button" class="seg-btn active" data-dunit="km">km</button>
-              <button type="button" class="seg-btn" data-dunit="nm">nm</button>
-            </div>
-          </div>
-
-          <div class="menu-row">
-            <span class="menu-label" data-i18n="themeLabel">Theme</span>
-            <div id="theme-group" class="seg-group">
-              <button type="button" class="seg-btn active" data-theme="light">Light</button>
-              <button type="button" class="seg-btn" data-theme="dark">Dark</button>
-              <button type="button" class="seg-btn" data-theme="auto">Auto</button>
+          <div class="menu-section">
+            <span class="menu-sec-label" data-i18n="secRegions">Regions</span>
+            <div id="region-jumps" class="chip-grid">
+              <button type="button" class="chip-btn active" data-region="greece">Greece</button>
+              <button type="button" class="chip-btn" data-region="attica">Attica</button>
+              <button type="button" class="chip-btn" data-region="aegean">Aegean</button>
+              <button type="button" class="chip-btn" data-region="crete">Crete</button>
+              <button type="button" class="chip-btn" data-region="ionian">Ionian</button>
+              <button type="button" class="chip-btn" data-region="north">North</button>
             </div>
           </div>
         </div>
 
-        <div class="menu-actions">
-          <button type="button" id="btn-manual-pin" class="menu-btn">Pin on map</button>
-          <button type="button" id="btn-measure" class="menu-btn">Measure</button>
-          <button type="button" id="btn-snapshot" class="menu-btn">Save PNG</button>
-          <button type="button" id="btn-demo-mode" class="menu-btn">Demo</button>
+        <div id="layers-panel-settings" class="layers-panel hidden">
+          <div class="menu-section menu-prefs">
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="languageLabel">Language</span>
+              <div id="lang-group" class="seg-group">
+                <button type="button" class="seg-btn active" data-lang="en">EN</button>
+                <button type="button" class="seg-btn" data-lang="el">ΕΛ</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="tempUnitLabel">Temperature</span>
+              <div id="temp-unit-group" class="seg-group">
+                <button type="button" class="seg-btn active" data-tunit="C">°C</button>
+                <button type="button" class="seg-btn" data-tunit="F">°F</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="windUnitLabel">Wind</span>
+              <div id="wind-unit-group" class="seg-group">
+                <button type="button" class="seg-btn active" data-wunit="kt">kt</button>
+                <button type="button" class="seg-btn" data-wunit="kmh">km/h</button>
+                <button type="button" class="seg-btn" data-wunit="ms">m/s</button>
+                <button type="button" class="seg-btn" data-wunit="mph">mph</button>
+                <button type="button" class="seg-btn" data-wunit="bf">Bf</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="pressureUnit">Pressure</span>
+              <div id="pressure-unit-group" class="seg-group">
+                <button type="button" class="seg-btn active" data-punit="hpa">hPa</button>
+                <button type="button" class="seg-btn" data-punit="inhg">inHg</button>
+                <button type="button" class="seg-btn" data-punit="mmhg">mmHg</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="distUnit">Distance</span>
+              <div id="dist-unit-group" class="seg-group">
+                <button type="button" class="seg-btn active" data-dunit="km">km</button>
+                <button type="button" class="seg-btn" data-dunit="nm">nm</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="themeLabel">Theme</span>
+              <div id="theme-group" class="seg-group">
+                <button type="button" class="seg-btn active" data-theme="light">Light</button>
+                <button type="button" class="seg-btn" data-theme="dark">Dark</button>
+                <button type="button" class="seg-btn" data-theme="auto">Auto</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="opacity">Opacity</span>
+              <div class="opacity-wrap">
+                <input type="range" id="slider-opacity" min="30" max="100" step="5" value="80" aria-label="Weather overlay opacity" />
+                <span id="opacity-val" class="opacity-val">80%</span>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="badges">Stations</span>
+              <div id="badges-group" class="seg-group">
+                <button type="button" class="seg-btn active" data-badges="auto">Auto</button>
+                <button type="button" class="seg-btn" data-badges="dots">Dots</button>
+                <button type="button" class="seg-btn" data-badges="pills">Pills</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="density">Wind flow</span>
+              <div id="density-group" class="seg-group">
+                <button type="button" class="seg-btn" data-density="low">Low</button>
+                <button type="button" class="seg-btn active" data-density="normal">Med</button>
+                <button type="button" class="seg-btn" data-density="high">High</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label" data-i18n="palette">Palette</span>
+              <div id="palette-group" class="seg-group">
+                <button type="button" class="seg-btn active" data-palette="standard">Std</button>
+                <button type="button" class="seg-btn" data-palette="colorblind">Safe</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button type="button" id="btn-manual-pin" class="menu-btn">Pin on map</button>
+            <button type="button" id="btn-measure" class="menu-btn">Measure</button>
+            <button type="button" id="btn-snapshot" class="menu-btn">Save PNG</button>
+            <button type="button" id="btn-demo-mode" class="menu-btn">Demo</button>
+            <button type="button" id="btn-zen" class="menu-btn">Zen Mode</button>
+            <button type="button" id="btn-fullscreen" class="menu-btn">Fullscreen</button>
+          </div>
         </div>
 
         <div class="menu-footer">
@@ -273,46 +314,61 @@
       <button type="button" id="alert-close" class="icon-close" aria-label="Dismiss">&times;</button>
     </div>
 
-    <!-- Bottom-Left: Live Cursor Weather Probe + Stacked Keys -->
+    <!-- Bottom-Left: Single Unified Collapsible Legend -->
+    <aside id="map-legend" class="map-legend" aria-label="Weather color keys">
+      <button type="button" id="legend-toggle" class="legend-toggle" aria-expanded="true">
+        <span id="legend-title">Key</span>
+        <span id="legend-chevron" class="legend-chevron">▾</span>
+      </button>
+      <div id="legend-rows" class="legend-rows">
+        <div id="legend-primary-row" class="legend-row">
+          <div class="key-header">
+            <span id="key-primary-title">Temp</span>
+            <button type="button" id="key-primary-unit" class="key-unit-btn" title="Click to switch unit">°C</button>
+          </div>
+          <div id="primary-key-bar" class="temp-key-bar"></div>
+          <div id="primary-key-ticks" class="key-ticks">
+            <span>0°</span>
+            <span>10°</span>
+            <span>20°</span>
+            <span>30°+</span>
+          </div>
+        </div>
+
+        <div id="legend-wind-row" class="legend-row">
+          <div class="key-header">
+            <span id="key-wind-title">Wind</span>
+            <button type="button" id="wind-key-unit" class="key-unit-btn" title="Click to cycle wind unit">kt</button>
+          </div>
+          <div id="wind-key-swatches" class="wind-key-swatches"></div>
+          <div id="wind-key-ticks" class="key-ticks"></div>
+        </div>
+
+        <div id="legend-rain-row" class="legend-row">
+          <div class="key-header">
+            <span id="key-rain-title">Rain</span>
+            <span id="key-rain-unit" class="key-unit-static">mm/h</span>
+          </div>
+          <div class="rain-key-bar"></div>
+          <div class="key-ticks">
+            <span>0.1</span>
+            <span>1</span>
+            <span>5</span>
+            <span>12+</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom-Center: Cursor Probe + Streamlined 48h Timeline Pill -->
     <div id="cursor-probe" class="cursor-probe hidden" aria-hidden="true"></div>
 
-    <aside id="key-rain" class="map-key key-rain" aria-label="Rain intensity color key">
-      <div class="key-header">
-        <span id="key-rain-title">Rain</span>
-        <span id="key-rain-unit">mm/h</span>
-      </div>
-      <div class="rain-key-bar"></div>
-      <div class="key-ticks">
-        <span>0.1</span>
-        <span>1</span>
-        <span>5</span>
-        <span>12+</span>
-      </div>
-    </aside>
-
-    <aside id="key-primary" class="map-key key-temp" aria-label="Primary field color key">
-      <div class="key-header">
-        <span id="key-primary-title">Temp</span>
-        <span id="key-primary-unit">°C</span>
-      </div>
-      <div id="primary-key-bar" class="temp-key-bar"></div>
-      <div id="primary-key-ticks" class="key-ticks">
-        <span>0°</span>
-        <span>10°</span>
-        <span>20°</span>
-        <span>30°+</span>
-      </div>
-    </aside>
-
-    <!-- Bottom-Center: 48h Forecast Timeline with Stepping, Speed & Event Markers -->
     <div class="timeline-pill" role="region" aria-label="Forecast timeline">
-      <button type="button" id="btn-step-prev" class="step-btn" title="Previous hour (←)" aria-label="Previous hour">‹</button>
       <button type="button" id="btn-play-forecast" class="play-btn" title="Play forecast (Space)" aria-label="Play forecast">
         <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor">
           <polygon points="7,5 19,12 7,19" />
         </svg>
       </button>
-      <button type="button" id="btn-step-next" class="step-btn" title="Next hour (→)" aria-label="Next hour">›</button>
       <button type="button" id="forecast-label" class="forecast-label" title="Click to return to Now (0)">Now</button>
       <div class="slider-track-wrap">
         <div id="timeline-events" class="timeline-events" aria-hidden="true"></div>
@@ -328,31 +384,10 @@
         />
       </div>
       <button type="button" id="btn-play-speed" class="speed-btn" title="Playback speed">1×</button>
-      <span id="timeline-end" class="timeline-end">+48h</span>
     </div>
 
-    <!-- Bottom-Right: Wind Key & Quick Map Action Stack -->
-    <aside id="key-wind" class="map-key key-wind" aria-label="Wind speed color key">
-      <div class="key-header">
-        <span id="key-wind-title">Wind</span>
-        <span id="wind-key-unit">kt</span>
-      </div>
-      <div id="wind-key-swatches" class="wind-key-swatches"></div>
-      <div id="wind-key-ticks" class="key-ticks"></div>
-    </aside>
-
+    <!-- Bottom-Right: Locate Me (above Leaflet Zoom) -->
     <div class="map-overlay-br">
-      <button type="button" id="btn-zen" class="locate-btn" title="Zen Mode (Z)" aria-label="Toggle Zen Mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="18" height="18" rx="3" />
-          <path d="M9 9h6v6H9z" />
-        </svg>
-      </button>
-      <button type="button" id="btn-fullscreen" class="locate-btn" title="Fullscreen" aria-label="Toggle fullscreen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-        </svg>
-      </button>
       <button type="button" id="btn-locate" class="locate-btn" title="Find my location" aria-label="Find my location">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="3" />
