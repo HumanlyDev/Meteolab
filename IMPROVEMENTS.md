@@ -19,7 +19,7 @@ A complete record of the 100 upgrades implemented across **Meteolab — Greece**
 ## Pillar 2: Greek Coverage, Search & Navigation (11–20)
 11. **64 Weather Stations Nationwide**: Doubled coverage from 32 to 64 Greek stations including Mt. Olympus (2100m), Metsovo, Syros, Paros, Milos, Karpathos, Sparta, Nafplio, and Hydra.
 12. **85+ Curated Places & Campuses**: Expanded `GREECE_PLACES` with major Greek universities, airports, marinas, ski centers, gorges, and iconic beaches alongside all 4 DES School campuses.
-13. **Greek & Greeklish Transliteration Search**: Added `greekToLatin()` accent-insensitive matching so queries like `Αθήνα`, `αθηνα`, `athina`, `Βάρκιζα`, or `ΔΕΣ` all match immediately.
+13. **Accent-Insensitive & Alias Search**: Added normalized matching so queries like `athina`, `thira`, `kerkyra`, or `des` match immediately.
 14. **Direct Coordinate & DMS Jump**: Added coordinate parsing for decimal (`37.8292, 23.8819`) and DMS (`37°49'N 23°52'E`) queries in the search box.
 15. **Fuzzy Subsequence & Station Search**: Upgraded local search to rank both curated places and all 64 weather stations with typo-tolerant subsequence matching.
 16. **Recent Search History**: Saved the last 6 searches in `localStorage` with one-click recall and clear controls.
@@ -32,34 +32,34 @@ A complete record of the 100 upgrades implemented across **Meteolab — Greece**
 21. **Dew Point & Comfort Classification**: Computed Magnus-Tetens dew point (`°C`/`°F`) with human comfort tags (*Crisp* to *Oppressive*).
 22. **Stull Wet-Bulb Temperature**: Added evaporative wet-bulb calculations for accurate heat-stress monitoring.
 23. **LCL Cloud Base Height**: Computed Lifting Condensation Level (`125 × (T − Td)` meters) for hikers, paragliders, and aviation.
-24. **Named Greek Wind Regime Detector**: Automatically identifies *Meltemi (Μελτέμι)*, *Vardaris (Βαρδάρης)*, *Livas (Λίβας)*, *Notias/Ostria*, and *Maistros* from region, direction, speed, and humidity.
-25. **Live Air Quality & Saharan Dust**: Integrated Open-Meteo Air Quality API on point inspection (`EU AQI`, `PM2.5`, and `Saharan Dust μg/m³`).
+24. **Named Greek Wind Regime Detector**: Automatically identifies *Meltemi*, *Vardaris*, *Livas*, *Notias/Ostria*, and *Maistros* from region, direction, speed, and humidity.
+25. **Live Air Quality & Saharan Dust**: Integrated Open-Meteo Air Quality API on point inspection (`EU AQI`, `PM2.5`, and `Saharan Dust µg/m³`).
 26. **Interactive 48-Hour SVG Meteogram**: Built a 4-mode scrubbable SVG chart (*Temp & Feels*, *Wind & Gusts*, *Rain & Clouds*, *Pressure*) synced directly to the map timeline.
 27. **7-Day Forecast & Visual Thermal Range Bars**: Added a dedicated `7-Day & Astro` tab with multi-day min/max bars, precipitation sums, and peak winds.
 28. **Solar & Lunar Astronomy Engine**: Zero-API NOAA solar math for *Sunrise*, *Sunset*, *Golden Hour*, *Daylight Duration*, and *Moon Phase + Illumination %*.
 29. **Live Marine Wave & Sea Surface Temp**: Integrated Open-Meteo Marine API for wave height, swell period, direction, and sea temperature on coastal/sea points.
-30. **Interactive Science Glossary**: Added `(i)` badges next to scientific metrics opening student-friendly bilingual explanations.
+30. **Interactive Science Glossary**: Added `(i)` badges next to scientific metrics opening student-friendly explanations.
 
 ## Pillar 4: Smart Advisories & Insights (31–40)
 31. **Automated Severe Hazard Badges**: Highlights *Gale*, *Heat Stress*, *Heavy Rain/Storm*, *Frost/Snow*, and *Saharan Dust* conditions automatically.
-32. **1-Sentence Natural Language 24h Digest**: Summarizes temperature range, peak wind, and rain timing in plain English or Greek.
+32. **1-Sentence Natural Language 24h Digest**: Summarizes temperature range, peak wind, and rain timing in plain English.
 33. **School Recess & Outdoor Suitability Score**: Evaluates schoolyard comfort (automatically prioritized when inspecting a school).
 34. **Sailing & Ferry Sea Suitability Score**: Scores maritime conditions using wind speed, gusts, rain, and wave height.
 35. **Beach, Hiking & Stargazing Scores**: Provides tailored activity ratings using cloud cover, wind, and temperature thresholds.
 36. **Smart Clothing & Gear Tip**: Suggests layered outfits, windbreakers, rain shells, or hydration based on apparent temperature and conditions.
 37. **Side-by-Side Multi-Location Compare Drawer**: Compares up to 4 stations or map points simultaneously across temperature, wind, humidity, pressure, and fire risk.
-38. **Greece Extremes Leaderboard**: Live `⚡` popover showing the *Warmest*, *Coldest*, *Windiest*, and *Wettest* stations across Greece at the selected hour.
+38. **Greece Extremes Leaderboard**: Live Extremes popover showing the *Warmest*, *Coldest*, *Windiest*, and *Wettest* stations across Greece at the selected hour.
 39. **3-Hour Pressure Tendency Tracking**: Classifies barometric pressure as *Rising*, *Falling*, or *Steady* across all inspected points.
 40. **Freezing Level Estimator**: Provides standard-lapse-rate `0°C` altitude calculations in `science.js` for alpine peaks.
 
 ## Pillar 5: Localization, Units & Export (41–50)
-41. **Full Bilingual English / Greek (EN/ΕΛ) UI**: Instant language toggle translating controls, tooltips, compass bearings, weather codes, and science notes.
+41. **Clean Monochrome Vector Iconography**: Uses crisp inline SVG icons for weather conditions and controls with zero emoji clutter.
 42. **5 Wind Speed Units**: Instant cycling across `kt`, `km/h`, `m/s`, `mph`, and `Bf` (Beaufort scale).
 43. **Temperature °C / °F Toggle**: Global unit switch updating legends, station pills, meteograms, and detail cards.
 44. **Pressure Unit Selector**: Supports `hPa`, `inHg`, and `mmHg` inside Display & Units.
 45. **Distance Unit Selector**: Supports kilometers (`km`) and nautical miles (`nm`) for station bearings and map measurements.
-46. **Persistent Preferences Store**: Saves theme, language, units, layers, opacity, favorites, and comparison items in `meteolab_prefs_v2`.
-47. **Shareable URL Deep-Links**: Generates and restores exact view links (`?lat=&lon=&z=&t=&field=&lang=`).
+46. **Persistent Preferences Store**: Saves theme, units, layers, opacity, favorites, and comparison items in `meteolab_prefs_v2`.
+47. **Shareable URL Deep-Links**: Generates and restores exact view links (`?lat=&lon=&z=&t=&field=`).
 48. **Map PNG Snapshot Exporter**: Composites map tiles, weather canvases, and a timestamped title bar into a downloadable `.png` image.
 49. **48-Hour CSV & Text Summary Export**: Downloads clean tabular 48-hour forecast CSVs or copies formatted briefings to the clipboard.
 50. **Print-Friendly Weather Briefing**: Dedicated `@media print` stylesheet turns any open detail card into a clean printable report.
@@ -120,6 +120,6 @@ A complete record of the 100 upgrades implemented across **Meteolab — Greece**
 95. **Network-First Service Worker (`sw.js`)**: Caches core app shell for offline resilience while always preferring fresh local edits on `localhost`.
 96. **Cross-Platform Python Server (`serve.py`)**: Zero-dependency dev server with proper `.webmanifest` and UTF-8 MIME headers and auto-port fallback.
 97. **Upgraded PowerShell Server (`serve.ps1`)**: Added `.webmanifest` MIME support, port fallback, cache headers, and `-Open` browser launch flag.
-98. **Automated Verification Suite (`tests/verify_meteolab.py`)**: Checks DOM ID parity, EN/EL i18n parity, 64+ station bounds, manifest validity, and live HTTP responses.
+98. **Automated Verification Suite (`tests/verify_meteolab.py`)**: Checks DOM ID parity, English-only & zero-emoji compliance, 64+ station bounds, manifest validity, and live HTTP responses.
 99. **Collaborator README (`README.md`)**: Documents architecture, local commands, and multi-developer workflow.
 100. **Updated Mac Guide (`HOW_TO_RUN_ON_MAC.md`)**: Streamlined macOS startup guide highlighting `python3 serve.py --open` and all Meteolab v2 capabilities.

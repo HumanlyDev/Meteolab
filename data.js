@@ -40,156 +40,156 @@
   // 64 Weather Stations across Greece
   const GREECE_STATIONS = [
     // Attica
-    { id: 'athens', name: 'Athens (Thissio)', nameEl: 'Αθήνα (Θησείο)', region: 'Attica', lat: 37.9755, lon: 23.7180, elevation: 107 },
-    { id: 'piraeus', name: 'Piraeus', nameEl: 'Πειραιάς', region: 'Attica', lat: 37.9420, lon: 23.6465, elevation: 8 },
-    { id: 'vouliagmeni', name: 'Vouliagmeni', nameEl: 'Βουλιαγμένη', region: 'Attica Riviera', lat: 37.8130, lon: 23.7820, elevation: 12 },
-    { id: 'sounio', name: 'Cape Sounio', nameEl: 'Σούνιο', region: 'Attica', lat: 37.6502, lon: 24.0246, elevation: 45 },
-    { id: 'rafina', name: 'Rafina', nameEl: 'Ραφήνα', region: 'East Attica', lat: 38.0228, lon: 24.0095, elevation: 18 },
-    { id: 'parnitha', name: 'Mt. Parnitha', nameEl: 'Πάρνηθα', region: 'Attica', lat: 38.1730, lon: 23.7175, elevation: 1180 },
-    { id: 'elefsina', name: 'Elefsina', nameEl: 'Ελευσίνα', region: 'West Attica', lat: 38.0413, lon: 23.5416, elevation: 20 },
-    { id: 'marathon', name: 'Marathon', nameEl: 'Μαραθώνας', region: 'East Attica', lat: 38.1536, lon: 23.9620, elevation: 35 },
-    { id: 'aegina', name: 'Aegina', nameEl: 'Αίγινα', region: 'Saronic Gulf', lat: 37.7460, lon: 23.4275, elevation: 15 },
-    { id: 'hydra', name: 'Hydra', nameEl: 'Ύδρα', region: 'Saronic Gulf', lat: 37.3490, lon: 23.4660, elevation: 22 },
+    { id: 'athens', name: 'Athens (Thissio)', region: 'Attica', lat: 37.9755, lon: 23.7180, elevation: 107 },
+    { id: 'piraeus', name: 'Piraeus', region: 'Attica', lat: 37.9420, lon: 23.6465, elevation: 8 },
+    { id: 'vouliagmeni', name: 'Vouliagmeni', region: 'Attica Riviera', lat: 37.8130, lon: 23.7820, elevation: 12 },
+    { id: 'sounio', name: 'Cape Sounio', region: 'Attica', lat: 37.6502, lon: 24.0246, elevation: 45 },
+    { id: 'rafina', name: 'Rafina', region: 'East Attica', lat: 38.0228, lon: 24.0095, elevation: 18 },
+    { id: 'parnitha', name: 'Mt. Parnitha', region: 'Attica', lat: 38.1730, lon: 23.7175, elevation: 1180 },
+    { id: 'elefsina', name: 'Elefsina', region: 'West Attica', lat: 38.0413, lon: 23.5416, elevation: 20 },
+    { id: 'marathon', name: 'Marathon', region: 'East Attica', lat: 38.1536, lon: 23.9620, elevation: 35 },
+    { id: 'aegina', name: 'Aegina', region: 'Saronic Gulf', lat: 37.7460, lon: 23.4275, elevation: 15 },
+    { id: 'hydra', name: 'Hydra', region: 'Saronic Gulf', lat: 37.3490, lon: 23.4660, elevation: 22 },
 
     // Northern Greece (Macedonia, Thrace, Epirus)
-    { id: 'thessaloniki', name: 'Thessaloniki', nameEl: 'Θεσσαλονίκη', region: 'Central Macedonia', lat: 40.6401, lon: 22.9444, elevation: 25 },
-    { id: 'kavala', name: 'Kavala', nameEl: 'Καβάλα', region: 'Eastern Macedonia', lat: 40.9396, lon: 24.4069, elevation: 32 },
-    { id: 'alexandroupoli', name: 'Alexandroupoli', nameEl: 'Αλεξανδρούπολη', region: 'Thrace', lat: 40.8457, lon: 25.8740, elevation: 15 },
-    { id: 'ioannina', name: 'Ioannina', nameEl: 'Ιωάννινα', region: 'Epirus', lat: 39.6650, lon: 20.8537, elevation: 480 },
-    { id: 'florina', name: 'Florina', nameEl: 'Φλώρινα', region: 'Western Macedonia', lat: 40.7820, lon: 21.4098, elevation: 660 },
-    { id: 'olympus', name: 'Mt. Olympus (Spilios)', nameEl: 'Όλυμπος', region: 'Central Macedonia', lat: 40.0750, lon: 22.3710, elevation: 2100 },
-    { id: 'metsovo', name: 'Metsovo', nameEl: 'Μέτσοβο', region: 'Epirus', lat: 39.7700, lon: 21.1820, elevation: 1160 },
-    { id: 'kastoria', name: 'Kastoria', nameEl: 'Καστοριά', region: 'Western Macedonia', lat: 40.5193, lon: 21.2687, elevation: 630 },
-    { id: 'kozani', name: 'Kozani', nameEl: 'Κοζάνη', region: 'Western Macedonia', lat: 40.3006, lon: 21.7889, elevation: 710 },
-    { id: 'serres', name: 'Serres', nameEl: 'Σέρρες', region: 'Central Macedonia', lat: 41.0850, lon: 23.5476, elevation: 70 },
-    { id: 'drama', name: 'Drama', nameEl: 'Δράμα', region: 'Eastern Macedonia', lat: 41.1503, lon: 24.1471, elevation: 115 },
-    { id: 'xanthi', name: 'Xanthi', nameEl: 'Ξάνθη', region: 'Thrace', lat: 41.1350, lon: 24.8880, elevation: 85 },
-    { id: 'komotini', name: 'Komotini', nameEl: 'Κομοτηνή', region: 'Thrace', lat: 41.1225, lon: 25.4066, elevation: 45 },
-    { id: 'thassos', name: 'Thassos', nameEl: 'Θάσος', region: 'North Aegean', lat: 40.7780, lon: 24.7090, elevation: 18 },
+    { id: 'thessaloniki', name: 'Thessaloniki', region: 'Central Macedonia', lat: 40.6401, lon: 22.9444, elevation: 25 },
+    { id: 'kavala', name: 'Kavala', region: 'Eastern Macedonia', lat: 40.9396, lon: 24.4069, elevation: 32 },
+    { id: 'alexandroupoli', name: 'Alexandroupoli', region: 'Thrace', lat: 40.8457, lon: 25.8740, elevation: 15 },
+    { id: 'ioannina', name: 'Ioannina', region: 'Epirus', lat: 39.6650, lon: 20.8537, elevation: 480 },
+    { id: 'florina', name: 'Florina', region: 'Western Macedonia', lat: 40.7820, lon: 21.4098, elevation: 660 },
+    { id: 'olympus', name: 'Mt. Olympus (Spilios)', region: 'Central Macedonia', lat: 40.0750, lon: 22.3710, elevation: 2100 },
+    { id: 'metsovo', name: 'Metsovo', region: 'Epirus', lat: 39.7700, lon: 21.1820, elevation: 1160 },
+    { id: 'kastoria', name: 'Kastoria', region: 'Western Macedonia', lat: 40.5193, lon: 21.2687, elevation: 630 },
+    { id: 'kozani', name: 'Kozani', region: 'Western Macedonia', lat: 40.3006, lon: 21.7889, elevation: 710 },
+    { id: 'serres', name: 'Serres', region: 'Central Macedonia', lat: 41.0850, lon: 23.5476, elevation: 70 },
+    { id: 'drama', name: 'Drama', region: 'Eastern Macedonia', lat: 41.1503, lon: 24.1471, elevation: 115 },
+    { id: 'xanthi', name: 'Xanthi', region: 'Thrace', lat: 41.1350, lon: 24.8880, elevation: 85 },
+    { id: 'komotini', name: 'Komotini', region: 'Thrace', lat: 41.1225, lon: 25.4066, elevation: 45 },
+    { id: 'thassos', name: 'Thassos', region: 'North Aegean', lat: 40.7780, lon: 24.7090, elevation: 18 },
 
     // Thessaly & Central Greece
-    { id: 'larissa', name: 'Larissa', nameEl: 'Λάρισα', region: 'Thessaly', lat: 39.6390, lon: 22.4191, elevation: 75 },
-    { id: 'volos', name: 'Volos', nameEl: 'Βόλος', region: 'Thessaly', lat: 39.3622, lon: 22.9422, elevation: 12 },
-    { id: 'trikala', name: 'Trikala', nameEl: 'Τρίκαλα', region: 'Thessaly', lat: 39.5557, lon: 21.7679, elevation: 115 },
-    { id: 'karditsa', name: 'Karditsa', nameEl: 'Καρδίτσα', region: 'Thessaly', lat: 39.3640, lon: 21.9219, elevation: 108 },
-    { id: 'lamia', name: 'Lamia', nameEl: 'Λαμία', region: 'Central Greece', lat: 38.8995, lon: 22.4342, elevation: 85 },
-    { id: 'chalkida', name: 'Chalkida', nameEl: 'Χαλκίδα', region: 'Evia', lat: 38.4636, lon: 23.5994, elevation: 14 },
-    { id: 'skyros', name: 'Skyros', nameEl: 'Σκύρος', region: 'Sporades', lat: 38.9040, lon: 24.5630, elevation: 35 },
-    { id: 'agrinio', name: 'Agrinio', nameEl: 'Αγρίνιο', region: 'Western Greece', lat: 38.6216, lon: 21.4077, elevation: 90 },
+    { id: 'larissa', name: 'Larissa', region: 'Thessaly', lat: 39.6390, lon: 22.4191, elevation: 75 },
+    { id: 'volos', name: 'Volos', region: 'Thessaly', lat: 39.3622, lon: 22.9422, elevation: 12 },
+    { id: 'trikala', name: 'Trikala', region: 'Thessaly', lat: 39.5557, lon: 21.7679, elevation: 115 },
+    { id: 'karditsa', name: 'Karditsa', region: 'Thessaly', lat: 39.3640, lon: 21.9219, elevation: 108 },
+    { id: 'lamia', name: 'Lamia', region: 'Central Greece', lat: 38.8995, lon: 22.4342, elevation: 85 },
+    { id: 'chalkida', name: 'Chalkida', region: 'Evia', lat: 38.4636, lon: 23.5994, elevation: 14 },
+    { id: 'skyros', name: 'Skyros', region: 'Sporades', lat: 38.9040, lon: 24.5630, elevation: 35 },
+    { id: 'agrinio', name: 'Agrinio', region: 'Western Greece', lat: 38.6216, lon: 21.4077, elevation: 90 },
 
     // Peloponnese & Western Greece
-    { id: 'patras', name: 'Patras', nameEl: 'Πάτρα', region: 'Western Greece', lat: 38.2466, lon: 21.7346, elevation: 18 },
-    { id: 'corinth', name: 'Corinth', nameEl: 'Κόρινθος', region: 'Peloponnese', lat: 37.9407, lon: 22.9322, elevation: 15 },
-    { id: 'nafplio', name: 'Nafplio', nameEl: 'Ναύπλιο', region: 'Peloponnese', lat: 37.5673, lon: 22.8016, elevation: 12 },
-    { id: 'tripoli', name: 'Tripoli', nameEl: 'Τρίπολη', region: 'Peloponnese', lat: 37.5089, lon: 22.3794, elevation: 655 },
-    { id: 'pyrgos', name: 'Pyrgos', nameEl: 'Πύργος', region: 'Peloponnese', lat: 37.6751, lon: 21.4410, elevation: 25 },
-    { id: 'kalamata', name: 'Kalamata', nameEl: 'Καλαμάτα', region: 'Peloponnese', lat: 37.0389, lon: 22.1142, elevation: 22 },
-    { id: 'sparta', name: 'Sparta', nameEl: 'Σπάρτη', region: 'Peloponnese', lat: 37.0745, lon: 22.4303, elevation: 210 },
-    { id: 'monemvasia', name: 'Monemvasia', nameEl: 'Μονεμβασιά', region: 'Peloponnese', lat: 36.6875, lon: 23.0558, elevation: 18 },
-    { id: 'kythira', name: 'Kythira', nameEl: 'Κύθηρα', region: 'Attica Islands', lat: 36.1460, lon: 22.9880, elevation: 180 },
+    { id: 'patras', name: 'Patras', region: 'Western Greece', lat: 38.2466, lon: 21.7346, elevation: 18 },
+    { id: 'corinth', name: 'Corinth', region: 'Peloponnese', lat: 37.9407, lon: 22.9322, elevation: 15 },
+    { id: 'nafplio', name: 'Nafplio', region: 'Peloponnese', lat: 37.5673, lon: 22.8016, elevation: 12 },
+    { id: 'tripoli', name: 'Tripoli', region: 'Peloponnese', lat: 37.5089, lon: 22.3794, elevation: 655 },
+    { id: 'pyrgos', name: 'Pyrgos', region: 'Peloponnese', lat: 37.6751, lon: 21.4410, elevation: 25 },
+    { id: 'kalamata', name: 'Kalamata', region: 'Peloponnese', lat: 37.0389, lon: 22.1142, elevation: 22 },
+    { id: 'sparta', name: 'Sparta', region: 'Peloponnese', lat: 37.0745, lon: 22.4303, elevation: 210 },
+    { id: 'monemvasia', name: 'Monemvasia', region: 'Peloponnese', lat: 36.6875, lon: 23.0558, elevation: 18 },
+    { id: 'kythira', name: 'Kythira', region: 'Attica Islands', lat: 36.1460, lon: 22.9880, elevation: 180 },
 
     // Ionian Sea
-    { id: 'corfu', name: 'Corfu', nameEl: 'Κέρκυρα', region: 'Ionian Islands', lat: 39.6243, lon: 19.9217, elevation: 14 },
-    { id: 'igoumenitsa', name: 'Igoumenitsa', nameEl: 'Ηγουμενίτσα', region: 'Epirus', lat: 39.5034, lon: 20.2655, elevation: 15 },
-    { id: 'preveza', name: 'Preveza', nameEl: 'Πρέβεζα', region: 'Epirus', lat: 38.9593, lon: 20.7517, elevation: 12 },
-    { id: 'lefkada', name: 'Lefkada', nameEl: 'Λευκάδα', region: 'Ionian Islands', lat: 38.8334, lon: 20.7069, elevation: 10 },
-    { id: 'kefalonia', name: 'Kefalonia (Argostoli)', nameEl: 'Κεφαλονιά', region: 'Ionian Islands', lat: 38.1794, lon: 20.4892, elevation: 20 },
-    { id: 'zakynthos', name: 'Zakynthos', nameEl: 'Ζάκυνθος', region: 'Ionian Islands', lat: 37.7870, lon: 20.8979, elevation: 12 },
+    { id: 'corfu', name: 'Corfu', region: 'Ionian Islands', lat: 39.6243, lon: 19.9217, elevation: 14 },
+    { id: 'igoumenitsa', name: 'Igoumenitsa', region: 'Epirus', lat: 39.5034, lon: 20.2655, elevation: 15 },
+    { id: 'preveza', name: 'Preveza', region: 'Epirus', lat: 38.9593, lon: 20.7517, elevation: 12 },
+    { id: 'lefkada', name: 'Lefkada', region: 'Ionian Islands', lat: 38.8334, lon: 20.7069, elevation: 10 },
+    { id: 'kefalonia', name: 'Kefalonia (Argostoli)', region: 'Ionian Islands', lat: 38.1794, lon: 20.4892, elevation: 20 },
+    { id: 'zakynthos', name: 'Zakynthos', region: 'Ionian Islands', lat: 37.7870, lon: 20.8979, elevation: 12 },
 
     // Crete
-    { id: 'chania', name: 'Chania', nameEl: 'Χανιά', region: 'Crete', lat: 35.5138, lon: 24.0180, elevation: 22 },
-    { id: 'rethymno', name: 'Rethymno', nameEl: 'Ρέθυμνο', region: 'Crete', lat: 35.3693, lon: 24.4737, elevation: 18 },
-    { id: 'heraklion', name: 'Heraklion', nameEl: 'Ηράκλειο', region: 'Crete', lat: 35.3387, lon: 25.1442, elevation: 28 },
-    { id: 'agios_nikolaos', name: 'Agios Nikolaos', nameEl: 'Άγιος Νικόλαος', region: 'Crete', lat: 35.1896, lon: 25.7174, elevation: 16 },
-    { id: 'ierapetra', name: 'Ierapetra', nameEl: 'Ιεράπετρα', region: 'Crete', lat: 35.0080, lon: 25.7370, elevation: 12 },
-    { id: 'sitia', name: 'Sitia', nameEl: 'Σητεία', region: 'Crete', lat: 35.2072, lon: 26.1030, elevation: 20 },
+    { id: 'chania', name: 'Chania', region: 'Crete', lat: 35.5138, lon: 24.0180, elevation: 22 },
+    { id: 'rethymno', name: 'Rethymno', region: 'Crete', lat: 35.3693, lon: 24.4737, elevation: 18 },
+    { id: 'heraklion', name: 'Heraklion', region: 'Crete', lat: 35.3387, lon: 25.1442, elevation: 28 },
+    { id: 'agios_nikolaos', name: 'Agios Nikolaos', region: 'Crete', lat: 35.1896, lon: 25.7174, elevation: 16 },
+    { id: 'ierapetra', name: 'Ierapetra', region: 'Crete', lat: 35.0080, lon: 25.7370, elevation: 12 },
+    { id: 'sitia', name: 'Sitia', region: 'Crete', lat: 35.2072, lon: 26.1030, elevation: 20 },
 
     // Aegean, Cyclades, Dodecanese, Sporades
-    { id: 'skiathos', name: 'Skiathos', nameEl: 'Σκιάθος', region: 'Sporades', lat: 39.1623, lon: 23.4906, elevation: 12 },
-    { id: 'limnos', name: 'Limnos', nameEl: 'Λήμνος', region: 'North Aegean', lat: 39.8748, lon: 25.0596, elevation: 15 },
-    { id: 'lesvos', name: 'Mytilene (Lesvos)', nameEl: 'Μυτιλήνη', region: 'North Aegean', lat: 39.1072, lon: 26.5546, elevation: 18 },
-    { id: 'chios', name: 'Chios', nameEl: 'Χίος', region: 'North Aegean', lat: 38.3679, lon: 26.1358, elevation: 14 },
-    { id: 'samos', name: 'Samos', nameEl: 'Σάμος', region: 'North Aegean', lat: 37.7570, lon: 26.9765, elevation: 20 },
-    { id: 'ikaria', name: 'Ikaria', nameEl: 'Ικαρία', region: 'North Aegean', lat: 37.6140, lon: 26.2920, elevation: 28 },
-    { id: 'andros', name: 'Andros', nameEl: 'Άνδρος', region: 'Cyclades', lat: 37.8370, lon: 24.9360, elevation: 25 },
-    { id: 'syros', name: 'Syros', nameEl: 'Σύρος', region: 'Cyclades', lat: 37.4446, lon: 24.9428, elevation: 20 },
-    { id: 'mykonos', name: 'Mykonos', nameEl: 'Μύκονος', region: 'Cyclades', lat: 37.4467, lon: 25.3289, elevation: 25 },
-    { id: 'paros', name: 'Paros', nameEl: 'Πάρος', region: 'Cyclades', lat: 37.0856, lon: 25.1496, elevation: 18 },
-    { id: 'naxos', name: 'Naxos', nameEl: 'Νάξος', region: 'Cyclades', lat: 37.1036, lon: 25.3764, elevation: 16 },
-    { id: 'milos', name: 'Milos', nameEl: 'Μήλος', region: 'Cyclades', lat: 36.7453, lon: 24.4272, elevation: 22 },
-    { id: 'santorini', name: 'Santorini (Thira)', nameEl: 'Σαντορίνη', region: 'Cyclades', lat: 36.4166, lon: 25.4324, elevation: 210 },
-    { id: 'kalymnos', name: 'Kalymnos', nameEl: 'Κάλυμνος', region: 'Dodecanese', lat: 36.9480, lon: 26.9820, elevation: 18 },
-    { id: 'kos', name: 'Kos', nameEl: 'Κως', region: 'Dodecanese', lat: 36.8933, lon: 27.2877, elevation: 14 },
-    { id: 'rhodes', name: 'Rhodes', nameEl: 'Ρόδος', region: 'Dodecanese', lat: 36.4341, lon: 28.2176, elevation: 18 },
-    { id: 'karpathos', name: 'Karpathos', nameEl: 'Κάρπαθος', region: 'Dodecanese', lat: 35.5070, lon: 27.2130, elevation: 32 }
+    { id: 'skiathos', name: 'Skiathos', region: 'Sporades', lat: 39.1623, lon: 23.4906, elevation: 12 },
+    { id: 'limnos', name: 'Limnos', region: 'North Aegean', lat: 39.8748, lon: 25.0596, elevation: 15 },
+    { id: 'lesvos', name: 'Mytilene (Lesvos)', region: 'North Aegean', lat: 39.1072, lon: 26.5546, elevation: 18 },
+    { id: 'chios', name: 'Chios', region: 'North Aegean', lat: 38.3679, lon: 26.1358, elevation: 14 },
+    { id: 'samos', name: 'Samos', region: 'North Aegean', lat: 37.7570, lon: 26.9765, elevation: 20 },
+    { id: 'ikaria', name: 'Ikaria', region: 'North Aegean', lat: 37.6140, lon: 26.2920, elevation: 28 },
+    { id: 'andros', name: 'Andros', region: 'Cyclades', lat: 37.8370, lon: 24.9360, elevation: 25 },
+    { id: 'syros', name: 'Syros', region: 'Cyclades', lat: 37.4446, lon: 24.9428, elevation: 20 },
+    { id: 'mykonos', name: 'Mykonos', region: 'Cyclades', lat: 37.4467, lon: 25.3289, elevation: 25 },
+    { id: 'paros', name: 'Paros', region: 'Cyclades', lat: 37.0856, lon: 25.1496, elevation: 18 },
+    { id: 'naxos', name: 'Naxos', region: 'Cyclades', lat: 37.1036, lon: 25.3764, elevation: 16 },
+    { id: 'milos', name: 'Milos', region: 'Cyclades', lat: 36.7453, lon: 24.4272, elevation: 22 },
+    { id: 'santorini', name: 'Santorini (Thira)', region: 'Cyclades', lat: 36.4166, lon: 25.4324, elevation: 210 },
+    { id: 'kalymnos', name: 'Kalymnos', region: 'Dodecanese', lat: 36.9480, lon: 26.9820, elevation: 18 },
+    { id: 'kos', name: 'Kos', region: 'Dodecanese', lat: 36.8933, lon: 27.2877, elevation: 14 },
+    { id: 'rhodes', name: 'Rhodes', region: 'Dodecanese', lat: 36.4341, lon: 28.2176, elevation: 18 },
+    { id: 'karpathos', name: 'Karpathos', region: 'Dodecanese', lat: 35.5070, lon: 27.2130, elevation: 32 }
   ];
 
   // 85+ Curated Schools, Universities, Landmarks, Marinas, Airports, Mountains & Beaches
   const GREECE_PLACES = [
     // DES School Campuses
-    { name: 'DES School — Primary Campus', category: 'School', area: 'Varkiza, Barakos Hill (above Ribas)', lat: 37.8215, lon: 23.8235, aliases: ['des', 'des school', 'deschool', 'diadrastiko', 'interactive european school', 'varkiza', 'barakos', 'ribas', 'δεσ', 'διαδραστικο', 'βαρκιζα'] },
-    { name: 'DES School — Middle & High School', category: 'School', area: 'Agia Marina Koropiou, 50A Ithakis', lat: 37.8292, lon: 23.8819, aliases: ['des', 'des school', 'deschool', 'des high school', 'des middle school', 'diadrastiko', 'agia marina', 'koropi', 'ithakis', 'δεσ', 'αγια μαρινα', 'κορωπι'] },
-    { name: 'DES School — Kindergarten', category: 'School', area: 'Varkiza, 4 Demesticha St', lat: 37.8208, lon: 23.8035, aliases: ['des', 'des school', 'des kindergarten', 'deschool', 'diadrastiko', 'varkiza', 'demesticha', 'δεσ', 'νηπιαγωγειο'] },
-    { name: 'DES School — Nursery', category: 'School', area: 'Vari, 9A Kalymnou St', lat: 37.8372, lon: 23.7872, aliases: ['des', 'des school', 'des nursery', 'deschool', 'diadrastiko', 'vari', 'kalymnou', 'δεσ', 'βαρη'] },
+    { name: 'DES School — Primary Campus', category: 'School', area: 'Varkiza, Barakos Hill (above Ribas)', lat: 37.8215, lon: 23.8235, aliases: ['des', 'des school', 'deschool', 'diadrastiko', 'interactive european school', 'varkiza', 'barakos', 'ribas'] },
+    { name: 'DES School — Middle & High School', category: 'School', area: 'Agia Marina Koropiou, 50A Ithakis', lat: 37.8292, lon: 23.8819, aliases: ['des', 'des school', 'deschool', 'des high school', 'des middle school', 'diadrastiko', 'agia marina', 'koropi', 'ithakis'] },
+    { name: 'DES School — Kindergarten', category: 'School', area: 'Varkiza, 4 Demesticha St', lat: 37.8208, lon: 23.8035, aliases: ['des', 'des school', 'des kindergarten', 'deschool', 'diadrastiko', 'varkiza', 'demesticha'] },
+    { name: 'DES School — Nursery', category: 'School', area: 'Vari, 9A Kalymnou St', lat: 37.8372, lon: 23.7872, aliases: ['des', 'des school', 'des nursery', 'deschool', 'diadrastiko', 'vari', 'kalymnou'] },
 
     // Schools & Universities
-    { name: 'ACS Athens (American Community Schools)', category: 'School', area: 'Halandri, Athens', lat: 38.0155, lon: 23.8162, aliases: ['acs', 'american community school', 'halandri', 'chalandri', 'χαλανδρι'] },
-    { name: "St. Catherine's British School", category: 'School', area: 'Lykovrysi, Athens', lat: 38.0694, lon: 23.7885, aliases: ['st catherines', 'saint catherine', 'british school', 'lykovrysi', 'λυκοβρυση'] },
-    { name: 'Campion School', category: 'School', area: 'Pallini, Attica', lat: 38.0056, lon: 23.8685, aliases: ['campion', 'campion school', 'pallini', 'παλληνη'] },
-    { name: 'ISA — International School of Athens', category: 'School', area: 'Kifisia, Athens', lat: 38.0762, lon: 23.8154, aliases: ['isa', 'international school of athens', 'kifisia', 'κηφισια'] },
-    { name: 'Athens College (Psychiko)', category: 'School', area: 'Psychiko, Athens', lat: 38.0108, lon: 23.7765, aliases: ['athens college', 'psychiko', 'kollegio', 'κολλεγιο αθηνων', 'ψυχικο'] },
-    { name: 'Pierce — American College of Greece', category: 'School', area: 'Agia Paraskevi, Athens', lat: 38.0038, lon: 23.8315, aliases: ['pierce', 'derree', 'acg', 'american college of greece', 'agia paraskevi', 'αγια παρασκευη'] },
-    { name: 'Moraitis School', category: 'School', area: 'Psychiko, Athens', lat: 38.0072, lon: 23.7735, aliases: ['moraitis', 'psychiko', 'μωραιτης'] },
-    { name: 'Doukas School', category: 'School', area: 'Marousi, Athens', lat: 38.0375, lon: 23.8058, aliases: ['doukas', 'marousi', 'δουκας', 'μαρουσι'] },
-    { name: 'Costeas-Geitonas School (CGS)', category: 'School', area: 'Pallini, Attica', lat: 38.0076, lon: 23.8648, aliases: ['cgs', 'costeas geitonas', 'pallini', 'κωστεα γειτονα'] },
-    { name: 'Ellinogermaniki Agogi', category: 'School', area: 'Pallini, Attica', lat: 37.9970, lon: 23.8925, aliases: ['ellinogermaniki', 'agoyi', 'pallini', 'ελληνογερμανικη'] },
-    { name: 'Byron College', category: 'School', area: 'Gerakas, Attica', lat: 38.0205, lon: 23.8355, aliases: ['byron', 'byron college', 'gerakas', 'γερακας'] },
-    { name: 'Pinewood American International School', category: 'School', area: 'Thermi, Thessaloniki', lat: 40.5535, lon: 23.0252, aliases: ['pinewood', 'thessaloniki', 'thermi', 'θεσσαλονικη'] },
-    { name: 'Anatolia College', category: 'School', area: 'Pylaia, Thessaloniki', lat: 40.6003, lon: 23.0005, aliases: ['anatolia', 'pylaia', 'thessaloniki', 'ανατολια'] },
-    { name: 'National & Kapodistrian University (NKUA)', category: 'School', area: 'Zografou Campus, Athens', lat: 37.9681, lon: 23.7785, aliases: ['ekpa', 'nkua', 'university of athens', 'zografou', 'εκπα', 'πανεπιστημιο'] },
-    { name: 'National Technical University (NTUA)', category: 'School', area: 'Zografou, Athens', lat: 37.9775, lon: 23.7829, aliases: ['emp', 'ntua', 'polytechneio', 'εμπ', 'πολυτεχνειο'] },
-    { name: 'Aristotle University of Thessaloniki', category: 'School', area: 'Central Thessaloniki', lat: 40.6308, lon: 22.9591, aliases: ['auth', 'aristotle', 'apth', 'απθ', 'θεσσαλονικη'] },
+    { name: 'ACS Athens (American Community Schools)', category: 'School', area: 'Halandri, Athens', lat: 38.0155, lon: 23.8162, aliases: ['acs', 'american community school', 'halandri', 'chalandri'] },
+    { name: "St. Catherine's British School", category: 'School', area: 'Lykovrysi, Athens', lat: 38.0694, lon: 23.7885, aliases: ['st catherines', 'saint catherine', 'british school', 'lykovrysi'] },
+    { name: 'Campion School', category: 'School', area: 'Pallini, Attica', lat: 38.0056, lon: 23.8685, aliases: ['campion', 'campion school', 'pallini'] },
+    { name: 'ISA — International School of Athens', category: 'School', area: 'Kifisia, Athens', lat: 38.0762, lon: 23.8154, aliases: ['isa', 'international school of athens', 'kifisia'] },
+    { name: 'Athens College (Psychiko)', category: 'School', area: 'Psychiko, Athens', lat: 38.0108, lon: 23.7765, aliases: ['athens college', 'psychiko', 'kollegio'] },
+    { name: 'Pierce — American College of Greece', category: 'School', area: 'Agia Paraskevi, Athens', lat: 38.0038, lon: 23.8315, aliases: ['pierce', 'derree', 'acg', 'american college of greece', 'agia paraskevi'] },
+    { name: 'Moraitis School', category: 'School', area: 'Psychiko, Athens', lat: 38.0072, lon: 23.7735, aliases: ['moraitis', 'psychiko'] },
+    { name: 'Doukas School', category: 'School', area: 'Marousi, Athens', lat: 38.0375, lon: 23.8058, aliases: ['doukas', 'marousi'] },
+    { name: 'Costeas-Geitonas School (CGS)', category: 'School', area: 'Pallini, Attica', lat: 38.0076, lon: 23.8648, aliases: ['cgs', 'costeas geitonas', 'pallini'] },
+    { name: 'Ellinogermaniki Agogi', category: 'School', area: 'Pallini, Attica', lat: 37.9970, lon: 23.8925, aliases: ['ellinogermaniki', 'agoyi', 'pallini'] },
+    { name: 'Byron College', category: 'School', area: 'Gerakas, Attica', lat: 38.0205, lon: 23.8355, aliases: ['byron', 'byron college', 'gerakas'] },
+    { name: 'Pinewood American International School', category: 'School', area: 'Thermi, Thessaloniki', lat: 40.5535, lon: 23.0252, aliases: ['pinewood', 'thessaloniki', 'thermi'] },
+    { name: 'Anatolia College', category: 'School', area: 'Pylaia, Thessaloniki', lat: 40.6003, lon: 23.0005, aliases: ['anatolia', 'pylaia', 'thessaloniki'] },
+    { name: 'National & Kapodistrian University (NKUA)', category: 'School', area: 'Zografou Campus, Athens', lat: 37.9681, lon: 23.7785, aliases: ['ekpa', 'nkua', 'university of athens', 'zografou'] },
+    { name: 'National Technical University (NTUA)', category: 'School', area: 'Zografou, Athens', lat: 37.9775, lon: 23.7829, aliases: ['emp', 'ntua', 'polytechneio'] },
+    { name: 'Aristotle University of Thessaloniki', category: 'School', area: 'Central Thessaloniki', lat: 40.6308, lon: 22.9591, aliases: ['auth', 'aristotle', 'apth', 'thessaloniki'] },
 
     // Landmarks & Cities
-    { name: 'Acropolis of Athens', category: 'Landmark', area: 'Central Athens', lat: 37.9715, lon: 23.7267, aliases: ['acropolis', 'parthenon', 'plaka', 'athens', 'ακροπολη', 'αθηνα'] },
-    { name: 'Syntagma Square', category: 'Landmark', area: 'Central Athens', lat: 37.9755, lon: 23.7348, aliases: ['syntagma', 'parliament', 'athens', 'συνταγμα'] },
-    { name: 'Stavros Niarchos Foundation (SNFCC)', category: 'Landmark', area: 'Kallithea / Faliro', lat: 37.9396, lon: 23.6915, aliases: ['snfcc', 'niarchos', 'kallithea', 'faliro', 'νιαρχος', 'καλλιθεα'] },
-    { name: 'Lake Vouliagmeni', category: 'Landmark', area: 'Vouliagmeni, Attica', lat: 37.8078, lon: 23.7852, aliases: ['lake vouliagmeni', 'limni vouliagmenis', 'λιμνη βουλιαγμενης'] },
-    { name: 'Temple of Poseidon (Sounio)', category: 'Landmark', area: 'Cape Sounio, Attica', lat: 37.6502, lon: 24.0246, aliases: ['poseidon', 'sounio', 'sounion', 'σουνιο', 'ποσειδωνας'] },
-    { name: 'Glyfada Center', category: 'Landmark', area: 'Glyfada, Attica Riviera', lat: 37.8617, lon: 23.7532, aliases: ['glyfada', 'γλυφαδα'] },
-    { name: 'Kifisia Center', category: 'Landmark', area: 'North Athens', lat: 38.0745, lon: 23.8110, aliases: ['kifisia', 'κηφισια'] },
-    { name: 'White Tower of Thessaloniki', category: 'Landmark', area: 'Thessaloniki', lat: 40.6264, lon: 22.9484, aliases: ['white tower', 'thessaloniki', 'lefkos pyrgos', 'λευκος πυργος', 'θεσσαλονικη'] },
-    { name: 'Meteora Monasteries', category: 'Landmark', area: 'Kalabaka, Thessaly', lat: 39.7217, lon: 21.6306, aliases: ['meteora', 'kalabaka', 'μετεωρα', 'καλαμπακα'] },
-    { name: 'Ancient Delphi', category: 'Landmark', area: 'Phocis, Central Greece', lat: 38.4824, lon: 22.5010, aliases: ['delphi', 'δελφοι'] },
-    { name: 'Ancient Olympia', category: 'Landmark', area: 'Elis, Peloponnese', lat: 37.6386, lon: 21.6300, aliases: ['olympia', 'ολυμπια'] },
-    { name: 'Epidaurus Ancient Theatre', category: 'Landmark', area: 'Argolis, Peloponnese', lat: 37.5961, lon: 23.0792, aliases: ['epidaurus', 'epidavros', 'επιδαυρος'] },
-    { name: 'Mycenae Archaeological Site', category: 'Landmark', area: 'Argolis, Peloponnese', lat: 37.7308, lon: 22.7561, aliases: ['mycenae', 'μυκηνες'] },
-    { name: 'Knossos Palace', category: 'Landmark', area: 'Heraklion, Crete', lat: 35.2980, lon: 25.1631, aliases: ['knossos', 'heraklion', 'κνωσος', 'ηρακλειο'] },
-    { name: 'Oia, Santorini', category: 'Landmark', area: 'Santorini, Cyclades', lat: 36.4618, lon: 25.3753, aliases: ['oia', 'santorini', 'thira', 'οια', 'σαντορινη'] },
-    { name: 'Fira, Santorini', category: 'Landmark', area: 'Santorini, Cyclades', lat: 36.4166, lon: 25.4324, aliases: ['fira', 'santorini', 'φηρα', 'σαντορινη'] },
-    { name: 'Rhodes Old Town', category: 'Landmark', area: 'Rhodes, Dodecanese', lat: 36.4441, lon: 28.2270, aliases: ['rhodes', 'rodos', 'old town', 'ροδος'] },
-    { name: 'Lindos Acropolis', category: 'Landmark', area: 'Rhodes, Dodecanese', lat: 36.0913, lon: 28.0882, aliases: ['lindos', 'rhodes', 'λινδος'] },
-    { name: 'Corfu Old Town', category: 'Landmark', area: 'Corfu, Ionian Islands', lat: 39.6243, lon: 19.9217, aliases: ['corfu', 'kerkyra', 'κερκυρα'] },
-    { name: 'Nafplio Palamidi Fortress', category: 'Landmark', area: 'Nafplio, Peloponnese', lat: 37.5619, lon: 22.8042, aliases: ['nafplio', 'palamidi', 'ναυπλιο'] },
-    { name: 'Monemvasia Castle', category: 'Landmark', area: 'Laconia, Peloponnese', lat: 36.6875, lon: 23.0558, aliases: ['monemvasia', 'μονεμβασια'] },
+    { name: 'Acropolis of Athens', category: 'Landmark', area: 'Central Athens', lat: 37.9715, lon: 23.7267, aliases: ['acropolis', 'parthenon', 'plaka', 'athens', 'athina'] },
+    { name: 'Syntagma Square', category: 'Landmark', area: 'Central Athens', lat: 37.9755, lon: 23.7348, aliases: ['syntagma', 'parliament', 'athens'] },
+    { name: 'Stavros Niarchos Foundation (SNFCC)', category: 'Landmark', area: 'Kallithea / Faliro', lat: 37.9396, lon: 23.6915, aliases: ['snfcc', 'niarchos', 'kallithea', 'faliro'] },
+    { name: 'Lake Vouliagmeni', category: 'Landmark', area: 'Vouliagmeni, Attica', lat: 37.8078, lon: 23.7852, aliases: ['lake vouliagmeni', 'limni vouliagmenis'] },
+    { name: 'Temple of Poseidon (Sounio)', category: 'Landmark', area: 'Cape Sounio, Attica', lat: 37.6502, lon: 24.0246, aliases: ['poseidon', 'sounio', 'sounion'] },
+    { name: 'Glyfada Center', category: 'Landmark', area: 'Glyfada, Attica Riviera', lat: 37.8617, lon: 23.7532, aliases: ['glyfada'] },
+    { name: 'Kifisia Center', category: 'Landmark', area: 'North Athens', lat: 38.0745, lon: 23.8110, aliases: ['kifisia'] },
+    { name: 'White Tower of Thessaloniki', category: 'Landmark', area: 'Thessaloniki', lat: 40.6264, lon: 22.9484, aliases: ['white tower', 'thessaloniki', 'lefkos pyrgos'] },
+    { name: 'Meteora Monasteries', category: 'Landmark', area: 'Kalabaka, Thessaly', lat: 39.7217, lon: 21.6306, aliases: ['meteora', 'kalabaka'] },
+    { name: 'Ancient Delphi', category: 'Landmark', area: 'Phocis, Central Greece', lat: 38.4824, lon: 22.5010, aliases: ['delphi'] },
+    { name: 'Ancient Olympia', category: 'Landmark', area: 'Elis, Peloponnese', lat: 37.6386, lon: 21.6300, aliases: ['olympia'] },
+    { name: 'Epidaurus Ancient Theatre', category: 'Landmark', area: 'Argolis, Peloponnese', lat: 37.5961, lon: 23.0792, aliases: ['epidaurus', 'epidavros'] },
+    { name: 'Mycenae Archaeological Site', category: 'Landmark', area: 'Argolis, Peloponnese', lat: 37.7308, lon: 22.7561, aliases: ['mycenae'] },
+    { name: 'Knossos Palace', category: 'Landmark', area: 'Heraklion, Crete', lat: 35.2980, lon: 25.1631, aliases: ['knossos', 'heraklion'] },
+    { name: 'Oia, Santorini', category: 'Landmark', area: 'Santorini, Cyclades', lat: 36.4618, lon: 25.3753, aliases: ['oia', 'santorini', 'thira'] },
+    { name: 'Fira, Santorini', category: 'Landmark', area: 'Santorini, Cyclades', lat: 36.4166, lon: 25.4324, aliases: ['fira', 'santorini'] },
+    { name: 'Rhodes Old Town', category: 'Landmark', area: 'Rhodes, Dodecanese', lat: 36.4441, lon: 28.2270, aliases: ['rhodes', 'rodos', 'old town'] },
+    { name: 'Lindos Acropolis', category: 'Landmark', area: 'Rhodes, Dodecanese', lat: 36.0913, lon: 28.0882, aliases: ['lindos', 'rhodes'] },
+    { name: 'Corfu Old Town', category: 'Landmark', area: 'Corfu, Ionian Islands', lat: 39.6243, lon: 19.9217, aliases: ['corfu', 'kerkyra'] },
+    { name: 'Nafplio Palamidi Fortress', category: 'Landmark', area: 'Nafplio, Peloponnese', lat: 37.5619, lon: 22.8042, aliases: ['nafplio', 'palamidi'] },
+    { name: 'Monemvasia Castle', category: 'Landmark', area: 'Laconia, Peloponnese', lat: 36.6875, lon: 23.0558, aliases: ['monemvasia'] },
 
     // Marinas & Ports
-    { name: 'Flisvos Marina', category: 'Marina', area: 'Palaio Faliro, Athens', lat: 37.9321, lon: 23.6811, aliases: ['flisvos', 'marina', 'palaio faliro', 'φλοισβος'] },
-    { name: 'Alimos Marina', category: 'Marina', area: 'Alimos, Athens', lat: 37.9125, lon: 23.7020, aliases: ['alimos', 'marina', 'kalamaki', 'αλιμος'] },
-    { name: 'Astir Marina Vouliagmeni', category: 'Marina', area: 'Vouliagmeni, Attica', lat: 37.8124, lon: 23.7707, aliases: ['astir marina', 'vouliagmeni', 'βουλιαγμενη'] },
-    { name: 'Lavrion Port & Marina', category: 'Marina', area: 'Lavrion, East Attica', lat: 37.7130, lon: 24.0590, aliases: ['lavrio', 'lavrion', 'olympic marine', 'λαυριο'] },
-    { name: 'Rafina Port', category: 'Marina', area: 'Rafina, East Attica', lat: 38.0228, lon: 24.0095, aliases: ['rafina', 'port', 'ραφηνα'] },
-    { name: 'Piraeus Passenger Port', category: 'Marina', area: 'Piraeus, Attica', lat: 37.9430, lon: 23.6380, aliases: ['piraeus', 'port', 'πειραιας'] },
-    { name: 'Chania Old Venetian Harbor', category: 'Marina', area: 'Chania, Crete', lat: 35.5177, lon: 24.0179, aliases: ['chania', 'crete', 'harbor', 'port', 'χανια'] },
-    { name: 'Ermoupoli Port, Syros', category: 'Marina', area: 'Syros, Cyclades', lat: 37.4417, lon: 24.9437, aliases: ['syros', 'ermoupoli', 'συρος'] },
-    { name: 'Naoussa Harbor, Paros', category: 'Marina', area: 'Paros, Cyclades', lat: 37.1235, lon: 25.2375, aliases: ['paros', 'naoussa', 'παρος', 'ναουσα'] },
-    { name: 'Mykonos Old Port', category: 'Marina', area: 'Mykonos, Cyclades', lat: 37.4485, lon: 25.3270, aliases: ['mykonos', 'μυκονος'] },
-    { name: 'Gouvia Marina', category: 'Marina', area: 'Corfu, Ionian Islands', lat: 39.6502, lon: 19.8520, aliases: ['gouvia', 'corfu', 'marina', 'γουβια'] },
-    { name: 'Lefkas Marina', category: 'Marina', area: 'Lefkada, Ionian Islands', lat: 38.8295, lon: 20.7135, aliases: ['lefkada', 'lefkas', 'marina', 'λευκαδα'] },
+    { name: 'Flisvos Marina', category: 'Marina', area: 'Palaio Faliro, Athens', lat: 37.9321, lon: 23.6811, aliases: ['flisvos', 'marina', 'palaio faliro'] },
+    { name: 'Alimos Marina', category: 'Marina', area: 'Alimos, Athens', lat: 37.9125, lon: 23.7020, aliases: ['alimos', 'marina', 'kalamaki'] },
+    { name: 'Astir Marina Vouliagmeni', category: 'Marina', area: 'Vouliagmeni, Attica', lat: 37.8124, lon: 23.7707, aliases: ['astir marina', 'vouliagmeni'] },
+    { name: 'Lavrion Port & Marina', category: 'Marina', area: 'Lavrion, East Attica', lat: 37.7130, lon: 24.0590, aliases: ['lavrio', 'lavrion', 'olympic marine'] },
+    { name: 'Rafina Port', category: 'Marina', area: 'Rafina, East Attica', lat: 38.0228, lon: 24.0095, aliases: ['rafina', 'port'] },
+    { name: 'Piraeus Passenger Port', category: 'Marina', area: 'Piraeus, Attica', lat: 37.9430, lon: 23.6380, aliases: ['piraeus', 'port'] },
+    { name: 'Chania Old Venetian Harbor', category: 'Marina', area: 'Chania, Crete', lat: 35.5177, lon: 24.0179, aliases: ['chania', 'crete', 'harbor', 'port'] },
+    { name: 'Ermoupoli Port, Syros', category: 'Marina', area: 'Syros, Cyclades', lat: 37.4417, lon: 24.9437, aliases: ['syros', 'ermoupoli'] },
+    { name: 'Naoussa Harbor, Paros', category: 'Marina', area: 'Paros, Cyclades', lat: 37.1235, lon: 25.2375, aliases: ['paros', 'naoussa'] },
+    { name: 'Mykonos Old Port', category: 'Marina', area: 'Mykonos, Cyclades', lat: 37.4485, lon: 25.3270, aliases: ['mykonos'] },
+    { name: 'Gouvia Marina', category: 'Marina', area: 'Corfu, Ionian Islands', lat: 39.6502, lon: 19.8520, aliases: ['gouvia', 'corfu', 'marina'] },
+    { name: 'Lefkas Marina', category: 'Marina', area: 'Lefkada, Ionian Islands', lat: 38.8295, lon: 20.7135, aliases: ['lefkada', 'lefkas', 'marina'] },
 
     // Airports
-    { name: 'Athens International Airport (ATH)', category: 'Airport', area: 'Spata, Attica', lat: 37.9364, lon: 23.9445, aliases: ['airport', 'ath', 'eleftherios venizelos', 'spata', 'αεροδρομιο', 'σπατα'] },
-    { name: 'Thessaloniki Airport (SKG)', category: 'Airport', area: 'Makedonia, Thessaloniki', lat: 40.5197, lon: 22.9709, aliases: ['skg', 'makedonia airport', 'thessaloniki airport', 'αεροδρομιο θεσσαλονικης'] },
+    { name: 'Athens International Airport (ATH)', category: 'Airport', area: 'Spata, Attica', lat: 37.9364, lon: 23.9445, aliases: ['airport', 'ath', 'eleftherios venizelos', 'spata'] },
+    { name: 'Thessaloniki Airport (SKG)', category: 'Airport', area: 'Makedonia, Thessaloniki', lat: 40.5197, lon: 22.9709, aliases: ['skg', 'makedonia airport', 'thessaloniki airport'] },
     { name: 'Heraklion Airport (HER)', category: 'Airport', area: 'Heraklion, Crete', lat: 35.3397, lon: 25.1803, aliases: ['her', 'heraklion airport', 'kazantzakis'] },
     { name: 'Chania Airport (CHQ)', category: 'Airport', area: 'Akrotiri, Crete', lat: 35.5317, lon: 24.1497, aliases: ['chq', 'chania airport'] },
     { name: 'Rhodes Airport (RHO)', category: 'Airport', area: 'Diagoras, Rhodes', lat: 36.4054, lon: 28.0862, aliases: ['rho', 'rhodes airport', 'diagoras'] },
@@ -198,31 +198,31 @@
     { name: 'Mykonos Airport (JMK)', category: 'Airport', area: 'Mykonos, Cyclades', lat: 37.4351, lon: 25.3481, aliases: ['jmk', 'mykonos airport'] },
 
     // Beaches & Coastal Spots
-    { name: 'Astir Beach Vouliagmeni', category: 'Beach', area: 'Vouliagmeni, Attica', lat: 37.8105, lon: 23.7745, aliases: ['astir', 'vouliagmeni', 'beach', 'αστηρ', 'βουλιαγμενη'] },
-    { name: 'Varkiza Resort / Yabanaki Beach', category: 'Beach', area: 'Varkiza, Attica', lat: 37.8200, lon: 23.8068, aliases: ['varkiza', 'yabanaki', 'beach', 'βαρκιζα'] },
-    { name: 'Kavouri Beach', category: 'Beach', area: 'Vouliagmeni, Attica', lat: 37.8194, lon: 23.7689, aliases: ['kavouri', 'καβουρι'] },
-    { name: 'Schinias Beach', category: 'Beach', area: 'Marathon, East Attica', lat: 38.1445, lon: 24.0410, aliases: ['schinias', 'σχινιας'] },
-    { name: 'Elafonissi Beach', category: 'Beach', area: 'SW Crete', lat: 35.2715, lon: 23.5416, aliases: ['elafonissi', 'elafonisi', 'crete', 'ελαφονησι'] },
-    { name: 'Balos Lagoon', category: 'Beach', area: 'Gramvousa, Crete', lat: 35.5792, lon: 23.5885, aliases: ['balos', 'gramvousa', 'crete', 'μπαλος'] },
-    { name: 'Vai Palm Beach', category: 'Beach', area: 'Lasithi, Crete', lat: 35.2544, lon: 26.2651, aliases: ['vai', 'crete', 'βαι'] },
-    { name: 'Navagio (Shipwreck) Beach', category: 'Beach', area: 'Zakynthos, Ionian', lat: 37.8595, lon: 20.6249, aliases: ['navagio', 'shipwreck', 'zakynthos', 'ναυαγιο'] },
-    { name: 'Myrtos Beach', category: 'Beach', area: 'Kefalonia, Ionian', lat: 38.3422, lon: 20.5364, aliases: ['myrtos', 'kefalonia', 'μυρτος'] },
-    { name: 'Porto Katsiki', category: 'Beach', area: 'Lefkada, Ionian', lat: 38.6024, lon: 20.5499, aliases: ['porto katsiki', 'lefkada', 'πορτο κατσικι'] },
-    { name: 'Sarakiniko Beach', category: 'Beach', area: 'Milos, Cyclades', lat: 36.7429, lon: 24.4586, aliases: ['sarakiniko', 'milos', 'σαρακινικο', 'μηλος'] },
-    { name: 'Prasonisi Surf Spot', category: 'Beach', area: 'South Rhodes, Dodecanese', lat: 35.8842, lon: 27.7675, aliases: ['prasonisi', 'rhodes', 'kitesurf', 'windsurf', 'πρασονησι'] },
-    { name: 'Koukounaries Beach', category: 'Beach', area: 'Skiathos, Sporades', lat: 39.1494, lon: 23.4005, aliases: ['koukounaries', 'skiathos', 'κουκουναριες'] },
-    { name: 'Kavourotrypes / Sithonia', category: 'Beach', area: 'Halkidiki', lat: 40.1292, lon: 23.9722, aliases: ['halkidiki', 'chalkidiki', 'sithonia', 'χαλκιδικη', 'σιθωνια'] },
+    { name: 'Astir Beach Vouliagmeni', category: 'Beach', area: 'Vouliagmeni, Attica', lat: 37.8105, lon: 23.7745, aliases: ['astir', 'vouliagmeni', 'beach'] },
+    { name: 'Varkiza Resort / Yabanaki Beach', category: 'Beach', area: 'Varkiza, Attica', lat: 37.8200, lon: 23.8068, aliases: ['varkiza', 'yabanaki', 'beach'] },
+    { name: 'Kavouri Beach', category: 'Beach', area: 'Vouliagmeni, Attica', lat: 37.8194, lon: 23.7689, aliases: ['kavouri'] },
+    { name: 'Schinias Beach', category: 'Beach', area: 'Marathon, East Attica', lat: 38.1445, lon: 24.0410, aliases: ['schinias'] },
+    { name: 'Elafonissi Beach', category: 'Beach', area: 'SW Crete', lat: 35.2715, lon: 23.5416, aliases: ['elafonissi', 'elafonisi', 'crete'] },
+    { name: 'Balos Lagoon', category: 'Beach', area: 'Gramvousa, Crete', lat: 35.5792, lon: 23.5885, aliases: ['balos', 'gramvousa', 'crete'] },
+    { name: 'Vai Palm Beach', category: 'Beach', area: 'Lasithi, Crete', lat: 35.2544, lon: 26.2651, aliases: ['vai', 'crete'] },
+    { name: 'Navagio (Shipwreck) Beach', category: 'Beach', area: 'Zakynthos, Ionian', lat: 37.8595, lon: 20.6249, aliases: ['navagio', 'shipwreck', 'zakynthos'] },
+    { name: 'Myrtos Beach', category: 'Beach', area: 'Kefalonia, Ionian', lat: 38.3422, lon: 20.5364, aliases: ['myrtos', 'kefalonia'] },
+    { name: 'Porto Katsiki', category: 'Beach', area: 'Lefkada, Ionian', lat: 38.6024, lon: 20.5499, aliases: ['porto katsiki', 'lefkada'] },
+    { name: 'Sarakiniko Beach', category: 'Beach', area: 'Milos, Cyclades', lat: 36.7429, lon: 24.4586, aliases: ['sarakiniko', 'milos'] },
+    { name: 'Prasonisi Surf Spot', category: 'Beach', area: 'South Rhodes, Dodecanese', lat: 35.8842, lon: 27.7675, aliases: ['prasonisi', 'rhodes', 'kitesurf', 'windsurf'] },
+    { name: 'Koukounaries Beach', category: 'Beach', area: 'Skiathos, Sporades', lat: 39.1494, lon: 23.4005, aliases: ['koukounaries', 'skiathos'] },
+    { name: 'Kavourotrypes / Sithonia', category: 'Beach', area: 'Halkidiki', lat: 40.1292, lon: 23.9722, aliases: ['halkidiki', 'chalkidiki', 'sithonia'] },
 
     // Mountains & Ski Peaks
-    { name: 'Mt. Olympus — Mytikas Peak (2918m)', category: 'Mountain', area: 'Olympus Range', lat: 40.0856, lon: 22.3586, aliases: ['olympus', 'mytikas', 'ολυμπoς', 'μυτικας'] },
-    { name: 'Mt. Parnassos Ski Center', category: 'Mountain', area: 'Arachova / Boeotia', lat: 38.5553, lon: 22.5835, aliases: ['parnassos', 'arachova', 'ski', 'παρνασσος', 'αραχωβα'] },
-    { name: 'Kalavryta Ski Center (Helmos)', category: 'Mountain', area: 'Achaea, Peloponnese', lat: 38.0069, lon: 22.1965, aliases: ['kalavryta', 'helmos', 'chelmos', 'καλαβρυτα', 'χελμος'] },
-    { name: 'Kaimaktsalan (Mt. Voras)', category: 'Mountain', area: 'Pella, Macedonia', lat: 40.9167, lon: 21.7917, aliases: ['kaimaktsalan', 'voras', 'καιμακτσαλαν'] },
-    { name: 'Mt. Taygetos (Profitis Ilias)', category: 'Mountain', area: 'Laconia, Peloponnese', lat: 36.9536, lon: 22.3522, aliases: ['taygetos', 'ταυγετος'] },
-    { name: 'Samaria Gorge Entrance', category: 'Mountain', area: 'Omalos, Crete', lat: 35.3080, lon: 23.9182, aliases: ['samaria', 'omalos', 'crete', 'σαμαρια'] },
-    { name: 'Vikos Gorge Viewpoint', category: 'Mountain', area: 'Zagori, Epirus', lat: 39.9061, lon: 20.7519, aliases: ['vikos', 'zagori', 'βικος', 'ζαγορι'] },
-    { name: 'Mt. Hymettus (Ymittos)', category: 'Mountain', area: 'East Athens', lat: 37.9465, lon: 23.8165, aliases: ['ymittos', 'hymettus', 'υμηττος'] },
-    { name: 'Mt. Penteli', category: 'Mountain', area: 'NE Attica', lat: 38.0815, lon: 23.8825, aliases: ['penteli', 'πεντελη'] }
+    { name: 'Mt. Olympus — Mytikas Peak (2918m)', category: 'Mountain', area: 'Olympus Range', lat: 40.0856, lon: 22.3586, aliases: ['olympus', 'mytikas'] },
+    { name: 'Mt. Parnassos Ski Center', category: 'Mountain', area: 'Arachova / Boeotia', lat: 38.5553, lon: 22.5835, aliases: ['parnassos', 'arachova', 'ski'] },
+    { name: 'Kalavryta Ski Center (Helmos)', category: 'Mountain', area: 'Achaea, Peloponnese', lat: 38.0069, lon: 22.1965, aliases: ['kalavryta', 'helmos', 'chelmos'] },
+    { name: 'Kaimaktsalan (Mt. Voras)', category: 'Mountain', area: 'Pella, Macedonia', lat: 40.9167, lon: 21.7917, aliases: ['kaimaktsalan', 'voras'] },
+    { name: 'Mt. Taygetos (Profitis Ilias)', category: 'Mountain', area: 'Laconia, Peloponnese', lat: 36.9536, lon: 22.3522, aliases: ['taygetos'] },
+    { name: 'Samaria Gorge Entrance', category: 'Mountain', area: 'Omalos, Crete', lat: 35.3080, lon: 23.9182, aliases: ['samaria', 'omalos', 'crete'] },
+    { name: 'Vikos Gorge Viewpoint', category: 'Mountain', area: 'Zagori, Epirus', lat: 39.9061, lon: 20.7519, aliases: ['vikos', 'zagori'] },
+    { name: 'Mt. Hymettus (Ymittos)', category: 'Mountain', area: 'East Athens', lat: 37.9465, lon: 23.8165, aliases: ['ymittos', 'hymettus'] },
+    { name: 'Mt. Penteli', category: 'Mountain', area: 'NE Attica', lat: 38.0815, lon: 23.8825, aliases: ['penteli'] }
   ];
 
   // Backward-compatible alias
@@ -620,11 +620,10 @@
 
   // ==================== SEARCH, COORDS & NEAREST STATION ====================
   function _normText(str) {
-    const I = global.METEOLAB_I18N;
-    if (I && typeof I.greekToLatin === 'function') {
-      return I.greekToLatin(str);
-    }
-    return String(str || '').toLowerCase();
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
   }
 
   function parseCoordinateQuery(q) {
@@ -665,7 +664,7 @@
     return ni === needle.length;
   }
 
-  function searchLocalPlaces(query, stations = GREECE_STATIONS, lang = 'en') {
+  function searchLocalPlaces(query, stations = GREECE_STATIONS) {
     const qNorm = _normText(query.trim());
     if (qNorm.length < 2) return [];
     const tokens = qNorm.split(/\s+/).filter(Boolean);
@@ -695,13 +694,12 @@
 
     // 2. Weather stations
     (stations || GREECE_STATIONS).forEach((st) => {
-      const displayName = lang === 'el' && st.nameEl ? st.nameEl : st.name;
-      const haystack = _normText(`${st.name} ${st.nameEl || ''} ${st.region} station`);
+      const haystack = _normText(`${st.name} ${st.region} station`);
       if (!tokens.every((t) => haystack.includes(t))) return;
       let score = 2.5;
-      if (_normText(displayName).startsWith(qNorm) || _normText(st.name).startsWith(qNorm)) score += 4;
+      if (_normText(st.name).startsWith(qNorm)) score += 4;
       results.push({
-        name: displayName,
+        name: st.name,
         subtitle: `${st.region} · ${st.elevation}m`,
         category: 'Station',
         stationId: st.id,
@@ -833,20 +831,31 @@
     return { scale: row[1], label: row[2], key: row[3] };
   }
 
-  function getWmoInfo(code, lang = 'en') {
+  const WMO_SVGS = {
+    clear: '<svg class="wmo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>',
+    partly: '<svg class="wmo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M17.66 6.34l1.41-1.41"/><path d="M16 12a4 4 0 0 0-7.46-2"/><path d="M7 19h9a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6 12.5 3.5 3.5 0 0 0 7 19z"/></svg>',
+    cloud: '<svg class="wmo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 19h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.5 11.5 3.75 3.75 0 0 0 7 19z"/></svg>',
+    fog: '<svg class="wmo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h16M3 14h18M5 18h14"/></svg>',
+    rain: '<svg class="wmo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.5 7.5 3.75 3.75 0 0 0 7 15z"/><path d="M8 18l-1 3m5-3l-1 3m5-3l-1 3"/></svg>',
+    snow: '<svg class="wmo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>',
+    storm: '<svg class="wmo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.5 6.5 3.75 3.75 0 0 0 7 14z"/><path d="M13 14l-3 5h4l-2 4"/></svg>',
+    dot: '<svg class="wmo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>'
+  };
+
+  function getWmoInfo(code) {
     const I = global.METEOLAB_I18N;
-    const t = (k, v) => (I ? I.t(lang, k, v) : k);
-    if (code == null) return { label: t('wmoUnknown', { code: '?' }), icon: '•' };
-    if (code === 0) return { label: t('wmo0'), icon: '☀' };
-    if (code === 1) return { label: t('wmo1'), icon: '🌤' };
-    if (code === 2) return { label: t('wmo2'), icon: '⛅' };
-    if (code === 3) return { label: t('wmo3'), icon: '☁' };
-    if (code === 45 || code === 48) return { label: t('wmo45'), icon: '🌫' };
-    if ([51, 53, 55, 56, 57].includes(code)) return { label: t('wmo51'), icon: '🌦' };
-    if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { label: t('wmo61'), icon: '🌧' };
-    if ([71, 73, 75, 77, 85, 86].includes(code)) return { label: t('wmo71'), icon: '❄' };
-    if ([95, 96, 99].includes(code)) return { label: t('wmo95'), icon: '⛈' };
-    return { label: t('wmoUnknown', { code }), icon: '•' };
+    const t = (k, v) => (I ? I.t(k, v) : k);
+    if (code == null) return { label: t('wmoUnknown', { code: '?' }), svg: WMO_SVGS.dot };
+    if (code === 0) return { label: t('wmo0'), svg: WMO_SVGS.clear };
+    if (code === 1) return { label: t('wmo1'), svg: WMO_SVGS.clear };
+    if (code === 2) return { label: t('wmo2'), svg: WMO_SVGS.partly };
+    if (code === 3) return { label: t('wmo3'), svg: WMO_SVGS.cloud };
+    if (code === 45 || code === 48) return { label: t('wmo45'), svg: WMO_SVGS.fog };
+    if ([51, 53, 55, 56, 57].includes(code)) return { label: t('wmo51'), svg: WMO_SVGS.rain };
+    if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { label: t('wmo61'), svg: WMO_SVGS.rain };
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return { label: t('wmo71'), svg: WMO_SVGS.snow };
+    if ([95, 96, 99].includes(code)) return { label: t('wmo95'), svg: WMO_SVGS.storm };
+    return { label: t('wmoUnknown', { code }), svg: WMO_SVGS.dot };
   }
 
   function haversineKm(lat1, lon1, lat2, lon2) {

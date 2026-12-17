@@ -26,17 +26,15 @@ Running via `localhost` ensures live weather data, GPS location, PWA installabil
 
 ## Quick Controls Inside Meteolab v2
 
-- **48-Hour Timeline (`Now` → `+48h`):** Drag the bottom slider, step `‹` / `›`, click **Play (`▶`)**, or switch playback speed (`1×` / `2×` / `4×`).
+- **48-Hour Timeline (`Now` → `+48h`):** Drag the bottom slider, click **Play**, or switch playback speed (`1×` / `2×` / `4×`).
 - **Top-Right Bar:**
   - **Map (`M`):** Show/hide the background map behind weather layers.
-  - **Units (`U` / `°C`):** Cycle wind units (`kt`, `km/h`, `m/s`, `mph`, `Bf`) and switch `°C` / `°F`.
-  - **`EN | ΕΛ`:** Switch instantly between English and Greek.
-  - **`⚡` Extremes (`E`):** Jump to the warmest, coldest, windiest, or wettest station in Greece.
-  - **`⇄` Compare (`C`):** View up to 4 locations side-by-side.
-  - **Layers (`L`):** Jump to Greek regions, switch color fields (*Temp*, *Feels*, *Gusts*, *Humid*, *Fire*), toggle *Wind Barbs* & *Day/Night*, apply *Presets* (*Sailing*, *Storm*, *Fire*), measure distances, or save a PNG snapshot.
+  - **Extremes (`E`):** Jump to the warmest, coldest, windiest, or wettest station in Greece.
+  - **Compare (`C`):** View up to 4 locations side-by-side.
+  - **Layers (`L`):** Switch color fields (*Temp*, *Feels*, *Gusts*, *Humid*, *Fire*), toggle *Wind Barbs* & *Day/Night*, apply *Presets* (*Sailing*, *Storm*, *Fire*), jump to regions, or switch **Settings** (`°C`/`°F`, wind/pressure/distance units, Light/Dark/Auto theme, PNG snapshot, Measure, Demo).
   - **`?` Guide:** Open the in-app Greek Winds guide and keyboard shortcuts.
-- **Inspect Any Point:** Click any of the 64 stations or anywhere on the map to explore **Overview** (Dew Point, Wet-Bulb, Cloud Base, Fire Risk, Air Quality/Saharan Dust, Marine Waves, Activity Scores), **48h Interactive Chart**, and **7-Day & Astronomy**.
-- **Search (`/`):** Search in English, Greek, or Greeklish (e.g., *DES*, *Αθήνα*, *athina*), or paste coordinates like `37.8292, 23.8819`.
+- **Inspect Any Point:** Click any of the 64 stations or anywhere on the map to explore **Now** (conditions, Core Grid, Air Quality/Saharan Dust, Marine Waves, Science & Activities), **48h Chart**, and **7-Day & Astronomy**.
+- **Search (`/`):** Search places, schools, or stations (e.g., *DES*, *athina*, *Santorini*), or paste coordinates like `37.8292, 23.8819`.
 
 ---
 

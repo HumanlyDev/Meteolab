@@ -50,7 +50,7 @@
             <div id="detail-sub" class="detail-sub"></div>
           </div>
           <div class="detail-head-actions">
-            <button type="button" id="btn-fav-toggle" class="icon-btn" title="Favorite" aria-label="Toggle favorite">☆</button>
+            <button type="button" id="btn-fav-toggle" class="icon-btn" title="Favorite" aria-label="Toggle favorite"><svg class="star-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
             <button type="button" id="btn-add-compare" class="icon-btn" title="Compare" aria-label="Add to comparison">⇄</button>
             <div class="export-wrap">
               <button type="button" id="btn-export-toggle" class="icon-btn" title="Export & Share" aria-label="Export and share" aria-expanded="false">⤓</button>
@@ -79,7 +79,7 @@
     <div class="map-overlay-tr">
       <div class="control-bar">
         <button type="button" id="btn-toggle-map" class="bar-btn active" title="Show or hide map background (M)">Map</button>
-        <button type="button" id="btn-extremes" class="bar-btn" title="Greece Extremes (E)" aria-expanded="false">⚡</button>
+        <button type="button" id="btn-extremes" class="bar-btn" title="Greece Extremes (E)" aria-expanded="false">Extremes</button>
         <button type="button" id="btn-compare-open" class="bar-btn hidden" title="Compare locations (C)">⇄ <span id="compare-count">0</span></button>
         <button type="button" id="btn-layers" class="bar-btn" aria-expanded="false" aria-controls="layers-menu" title="Layers & Settings (L)">Layers</button>
         <button type="button" id="btn-help" class="bar-btn icon-square" title="Guide & Shortcuts (?)" aria-label="Guide and keyboard shortcuts">?</button>
@@ -193,14 +193,6 @@
 
         <div id="layers-panel-settings" class="layers-panel hidden">
           <div class="menu-section menu-prefs">
-            <div class="menu-row">
-              <span class="menu-label" data-i18n="languageLabel">Language</span>
-              <div id="lang-group" class="seg-group">
-                <button type="button" class="seg-btn active" data-lang="en">EN</button>
-                <button type="button" class="seg-btn" data-lang="el">ΕΛ</button>
-              </div>
-            </div>
-
             <div class="menu-row">
               <span class="menu-label" data-i18n="tempUnitLabel">Temperature</span>
               <div id="temp-unit-group" class="seg-group">

@@ -66,7 +66,6 @@
   const savedPrefs = loadPrefs();
 
   const state = {
-    lang: savedPrefs.lang === 'el' ? 'el' : 'en',
     themeMode: ['light', 'dark', 'auto'].includes(savedPrefs.themeMode) ? savedPrefs.themeMode : 'light',
     theme: 'light', // resolved 'light' | 'dark'
     windUnit: WIND_UNITS_ORDER.includes(savedPrefs.windUnit) ? savedPrefs.windUnit : 'kt',
@@ -144,7 +143,6 @@
       localStorage.setItem(
         PREFS_STORAGE_KEY,
         JSON.stringify({
-          lang: state.lang,
           themeMode: state.themeMode,
           windUnit: state.windUnit,
           tempUnit: state.tempUnit,
@@ -174,7 +172,7 @@
   }
 
   function tr(key, vars) {
-    return I.t(state.lang, key, vars);
+    return I.t(key, vars);
   }
 
   const el = {
@@ -239,7 +237,6 @@
     layersTabs: document.getElementById('layers-tabs'),
     layersPanelLayers: document.getElementById('layers-panel-layers'),
     layersPanelSettings: document.getElementById('layers-panel-settings'),
-    langGroup: document.getElementById('lang-group'),
     tempUnitGroup: document.getElementById('temp-unit-group'),
     windUnitGroup: document.getElementById('wind-unit-group'),
     regionJumps: document.getElementById('region-jumps'),
@@ -1431,10 +1428,11 @@
   }
 
   function syncStaticLabels() {
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = 'en';
     document.title = tr('appTitle');
     el.locationSearchInput.placeholder = tr('searchPlaceholder');
     el.btnToggleMap.textContent = tr('map');
+    el.btnExtremes.textContent = tr('extremes');
     el.btnLayers.textContent = tr('layers');
     el.legendTitle.textContent = tr('legendTitle');
     el.btnManualPin.textContent = state.manualPinMode ? tr('clickMapToPin') : tr('pinOnMap');
@@ -1455,9 +1453,6 @@
     el.layersPanelLayers.classList.toggle('hidden', state.layersTab !== 'layers');
     el.layersPanelSettings.classList.toggle('hidden', state.layersTab !== 'settings');
 
-    el.langGroup.querySelectorAll('.seg-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-lang') === state.lang);
-    });
     el.tempUnitGroup.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-tunit') === state.tempUnit);
     });
@@ -1734,7 +1729,7 @@
       const temp = cur ? cur.temperature_2m : null;
       const dotColor = D.getTempColor(temp, state.paletteMode);
       const isSelected = state.selectedItem && state.selectedItem.type === 'station' && state.selectedItem.id === st.id;
-      const stName = state.lang === 'el' && st.nameEl ? st.nameEl : st.name;
+      const stName = st.name;
 
       let showPill = usePills && cur;
       if (showPill && !isSelected) {
@@ -1852,7 +1847,7 @@
 
       const km = D.haversineKm(a.lat, a.lon, b.lat, b.lon);
       const brg = Math.round(D.bearingDeg(a.lat, a.lon, b.lat, b.lon));
-      const comp = I.compass(state.lang, brg);
+      const comp = I.compass(brg);
       const distStr = D.formatDistance(km, state.distUnit);
       const midLat = (a.lat + b.lat) / 2;
       const midLon = (a.lon + b.lon) / 2;
@@ -2029,7 +2024,7 @@
     if (state.selectedItem.type === 'station') {
       const st = state.stationData.find((s) => s.id === state.selectedItem.id);
       if (!st) return null;
-      const stName = state.lang === 'el' && st.nameEl ? st.nameEl : st.name;
+      const stName = st.name;
       return {
         key: `station:${st.id}`,
         type: 'station',
@@ -2088,7 +2083,7 @@
     el.favoritesBar.innerHTML = state.favorites
       .map((fav, idx) => {
         const isAct = activeCtx && D.haversineKm(activeCtx.lat, activeCtx.lon, fav.lat, fav.lon) < 0.4;
-        return `<button type="button" class="fav-pill ${isAct ? 'active' : ''}" data-fav-idx="${idx}">★ ${escapeHtml(fav.label)}</button>`;
+        return `<button type="button" class="fav-pill ${isAct ? 'active' : ''}" data-fav-idx="${idx}">${escapeHtml(fav.label)}</button>`;
       })
       .join('');
 
@@ -2186,7 +2181,7 @@
         <tr>
           <td><strong>${escapeHtml(item.title)}</strong></td>
           <td style="color:${D.getTempColor(cur.temperature_2m, state.paletteMode)}">${D.formatTemp(cur.temperature_2m, state.tempUnit)}</td>
-          <td>${D.formatWind(cur.wind_speed_10m, state.windUnit)} ${I.compass(state.lang, cur.wind_direction_10m)}</td>
+          <td>${D.formatWind(cur.wind_speed_10m, state.windUnit)} ${I.compass(cur.wind_direction_10m)}</td>
           <td>${cur.relative_humidity_2m}%</td>
           <td>${D.formatPressure(cur.pressure_msl ?? cur.surface_pressure, state.pressureUnit)}</td>
           <td><span style="color:${fire.color}">${tr(fire.key)}</span></td>
@@ -2240,18 +2235,18 @@
     const wettest = valid.reduce((a, b) => ((b.cur.precipitation ?? 0) > (a.cur.precipitation ?? 0) ? b : a));
 
     const entries = [
-      { label: `🔥 ${tr('warmest')}`, item: warmest, val: D.formatTemp(warmest.cur.temperature_2m, state.tempUnit) },
-      { label: `❄ ${tr('coldest')}`, item: coldest, val: D.formatTemp(coldest.cur.temperature_2m, state.tempUnit) },
-      { label: `💨 ${tr('windiest')}`, item: windiest, val: `${D.formatWind(windiest.cur.wind_speed_10m, state.windUnit)} ${I.compass(state.lang, windiest.cur.wind_direction_10m)}` },
-      { label: `🌧 ${tr('wettest')}`, item: wettest, val: D.formatRain(wettest.cur.precipitation ?? 0) }
+      { dot: 'warm', label: tr('warmest'), item: warmest, val: D.formatTemp(warmest.cur.temperature_2m, state.tempUnit) },
+      { dot: 'cold', label: tr('coldest'), item: coldest, val: D.formatTemp(coldest.cur.temperature_2m, state.tempUnit) },
+      { dot: 'wind', label: tr('windiest'), item: windiest, val: `${D.formatWind(windiest.cur.wind_speed_10m, state.windUnit)} ${I.compass(windiest.cur.wind_direction_10m)}` },
+      { dot: 'wet', label: tr('wettest'), item: wettest, val: D.formatRain(wettest.cur.precipitation ?? 0) }
     ];
 
     el.extremesBody.innerHTML = entries
       .map((e) => {
-        const stName = state.lang === 'el' && e.item.st.nameEl ? e.item.st.nameEl : e.item.st.name;
+        const stName = e.item.st.name;
         return `
           <button type="button" class="extreme-row" data-ext-id="${e.item.st.id}">
-            <span>${escapeHtml(e.label)} · <strong>${escapeHtml(stName)}</strong></span>
+            <span><span class="extreme-dot ${e.dot}"></span>${escapeHtml(e.label)} · <strong>${escapeHtml(stName)}</strong></span>
             <span class="extreme-val">${escapeHtml(e.val)}</span>
           </button>
         `;
@@ -2403,7 +2398,6 @@
     el.detailSub.textContent = ctx.sub;
 
     const isFav = state.favorites.some((f) => D.haversineKm(f.lat, f.lon, ctx.lat, ctx.lon) < 0.4);
-    el.btnFavToggle.textContent = isFav ? '★' : '☆';
     el.btnFavToggle.classList.toggle('active', isFav);
 
     const isCmp = state.compareList.some((c) => D.haversineKm(c.lat, c.lon, ctx.lat, ctx.lon) < 0.5);
@@ -2476,8 +2470,8 @@
         dailyHtml = `<div class="daily-list">${d.time
           .map((dateStr, i) => {
             const dt = new Date(`${dateStr}T12:00:00`);
-            const dayName = i === 0 ? tr('now') : dt.toLocaleDateString(state.lang === 'el' ? 'el-GR' : 'en-GB', { weekday: 'short', day: 'numeric' });
-            const wmo = D.getWmoInfo(d.weather_code[i], state.lang);
+            const dayName = i === 0 ? tr('now') : dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
+            const wmo = D.getWmoInfo(d.weather_code[i]);
             const tMin = d.temperature_2m_min[i];
             const tMax = d.temperature_2m_max[i];
             const leftPct = ((tMin - gMin) / span) * 100;
@@ -2486,7 +2480,7 @@
             return `
               <div class="daily-row">
                 <span>${escapeHtml(dayName)}</span>
-                <span title="${escapeHtml(wmo.label)}">${wmo.icon}</span>
+                <span title="${escapeHtml(wmo.label)}">${wmo.svg}</span>
                 <div class="daily-bar-track"><div class="daily-bar-fill" style="left:${leftPct.toFixed(0)}%;width:${widthPct.toFixed(0)}%"></div></div>
                 <span>${Math.round(D.convertTemp(tMin, state.tempUnit))}°/${Math.round(D.convertTemp(tMax, state.tempUnit))}°</span>
                 <span>${rainSum > 0.2 ? `${rainSum.toFixed(1)}mm` : `${Math.round(d.wind_speed_10m_max[i])}kt`}</span>
@@ -2501,11 +2495,11 @@
       el.detailBody.innerHTML = `
         ${dailyHtml}
         <div class="astro-card">
-          <div>☀ ${escapeHtml(tr('sunrise'))}: <strong>${sun.sunrise}</strong></div>
-          <div>🌇 ${escapeHtml(tr('sunset'))}: <strong>${sun.sunset}</strong></div>
-          <div>✨ ${escapeHtml(tr('goldenHour'))}: <strong>${sun.goldenHourStart}</strong></div>
-          <div>⏱ ${escapeHtml(tr('daylight'))}: <strong>${dlHrs}h ${dlMins}m</strong></div>
-          <div style="grid-column:1/-1">${moon.icon} ${escapeHtml(tr('moonPhase'))}: <strong>${escapeHtml(tr(moon.key))} (${moon.illuminationPct}%)</strong></div>
+          <div>${escapeHtml(tr('sunrise'))}: <strong>${sun.sunrise}</strong></div>
+          <div>${escapeHtml(tr('sunset'))}: <strong>${sun.sunset}</strong></div>
+          <div>${escapeHtml(tr('goldenHour'))}: <strong>${sun.goldenHourStart}</strong></div>
+          <div>${escapeHtml(tr('daylight'))}: <strong>${dlHrs}h ${dlMins}m</strong></div>
+          <div style="grid-column:1/-1">${escapeHtml(tr('moonPhase'))}: <strong>${escapeHtml(tr(moon.key))} (${moon.illuminationPct}%)</strong></div>
         </div>
       `;
       el.detailCard.classList.remove('hidden');
@@ -2515,10 +2509,10 @@
 
     // Tab 1: Overview
     const tempColor = D.getTempColor(cur.temperature_2m, state.paletteMode);
-    const compass = I.compass(state.lang, cur.wind_direction_10m);
+    const compass = I.compass(cur.wind_direction_10m);
     const windPrimary = D.formatWind(cur.wind_speed_10m, state.windUnit);
     const gusts = D.formatWind(cur.wind_gusts_10m, state.windUnit);
-    const wmo = D.getWmoInfo(cur.weather_code, state.lang);
+    const wmo = D.getWmoInfo(cur.weather_code);
     const bf = D.getBeaufort(cur.wind_speed_10m);
 
     const dewPoint = S.calcDewPointC(cur.temperature_2m, cur.relative_humidity_2m);
@@ -2535,30 +2529,28 @@
       rh: cur.relative_humidity_2m
     });
     const hazards = S.evaluateHazards(cur, extras?.aqi);
-    const digest = S.buildForecastDigest(series, state.forecastIndex, state.lang);
-    const { activities, clothing } = S.calcActivityScores(cur, extras, ctx.category, state.lang);
+    const digest = S.buildForecastDigest(series, state.forecastIndex);
+    const { activities, clothing } = S.calcActivityScores(cur, extras, ctx.category);
 
     const badges = [];
     hazards.forEach((h) => {
-      badges.push(`<span class="badge-pill ${h.level}">${h.icon} ${escapeHtml(tr(h.key))}</span>`);
+      badges.push(`<span class="badge-pill ${h.level}">${escapeHtml(tr(h.key))}</span>`);
     });
     if (regime) {
-      const rName = state.lang === 'el' ? regime.nameEl : regime.nameEn;
-      const rDesc = state.lang === 'el' ? regime.descEl : regime.descEn;
-      badges.push(`<span class="badge-pill" title="${escapeHtml(rDesc)}">🌬 ${escapeHtml(rName)}</span>`);
+      badges.push(`<span class="badge-pill" title="${escapeHtml(regime.desc)}">${escapeHtml(regime.name)}</span>`);
     }
 
     const jumpChips = [];
     if (digest && digest.peakWindStep !== state.forecastIndex && digest.peakWind >= 14) {
       jumpChips.push(
-        `<button type="button" class="jump-chip" data-jump-step="${digest.peakWindStep}">💨 ${escapeHtml(
+        `<button type="button" class="jump-chip" data-jump-step="${digest.peakWindStep}">${escapeHtml(
           tr('jumpPeakWind', { val: D.formatWind(digest.peakWind, state.windUnit), off: `+${digest.peakWindStep}h` })
         )}</button>`
       );
     }
     if (digest && digest.firstRainStep !== null && digest.firstRainStep !== state.forecastIndex) {
       jumpChips.push(
-        `<button type="button" class="jump-chip" data-jump-step="${digest.firstRainStep}">🌧 ${escapeHtml(
+        `<button type="button" class="jump-chip" data-jump-step="${digest.firstRainStep}">${escapeHtml(
           tr('jumpRain', { off: `+${digest.firstRainStep}h` })
         )}</button>`
       );
@@ -2570,13 +2562,13 @@
     let aqiHtml = '';
     if (extras?.aqi && extras.aqi.european_aqi != null) {
       const dustVal = extras.aqi.dust != null ? Math.round(extras.aqi.dust) : 0;
-      aqiHtml = `<div class="aqi-strip">🌬 <strong>${escapeHtml(tr('aqiLabel'))}:</strong> EU AQI ${Math.round(extras.aqi.european_aqi)} · PM2.5 ${Math.round(extras.aqi.pm2_5 ?? 0)} · <strong>${escapeHtml(tr('saharanDust'))}:</strong> ${dustVal} μg/m³ <button type="button" class="info-dot" data-glossary="saharanDust">ⓘ</button></div>`;
+      aqiHtml = `<div class="aqi-strip"><strong>${escapeHtml(tr('aqiLabel'))}:</strong> EU AQI ${Math.round(extras.aqi.european_aqi)} · PM2.5 ${Math.round(extras.aqi.pm2_5 ?? 0)} · <strong>${escapeHtml(tr('saharanDust'))}:</strong> ${dustVal} \u00B5g/m³ <button type="button" class="info-dot" data-glossary="saharanDust">ⓘ</button></div>`;
     }
 
     let marineHtml = '';
     if (extras?.marine && extras.marine.wave_height != null) {
       const m = extras.marine;
-      marineHtml = `<div class="marine-strip">🌊 <strong>${escapeHtml(tr('waves'))}:</strong> ${m.wave_height.toFixed(1)} m (${Math.round(m.wave_period ?? 0)}s ${I.compass(state.lang, m.wave_direction)})${
+      marineHtml = `<div class="marine-strip"><strong>${escapeHtml(tr('waves'))}:</strong> ${m.wave_height.toFixed(1)} m (${Math.round(m.wave_period ?? 0)}s ${I.compass(m.wave_direction)})${
         m.sea_surface_temperature != null ? ` · <strong>${escapeHtml(tr('seaTemp'))}:</strong> ${D.formatTemp(m.sea_surface_temperature, state.tempUnit)}` : ''
       }</div>`;
     }
@@ -2585,8 +2577,7 @@
     if (ctx.type !== 'station') {
       const near = D.findNearestStation(ctx.lat, ctx.lon, state.stationData);
       if (near) {
-        const stName = state.lang === 'el' && near.station.nameEl ? near.station.nameEl : near.station.name;
-        nearestHtml = `<div class="nearest-station-line">📡 ${escapeHtml(tr('nearestStation'))}: <strong>${escapeHtml(stName)}</strong> (${D.formatDistance(near.distKm, state.distUnit)} ${I.compass(state.lang, near.bearing)})</div>`;
+        nearestHtml = `<div class="nearest-station-line">${escapeHtml(tr('nearestStation'))}: <strong>${escapeHtml(near.station.name)}</strong> (${D.formatDistance(near.distKm, state.distUnit)} ${I.compass(near.bearing)})</div>`;
       }
     }
 
@@ -2613,7 +2604,7 @@
       <div class="detail-hero">
         <div class="detail-hero-left">
           <span class="detail-temp" style="color:${tempColor}">${D.formatTemp(cur.temperature_2m, state.tempUnit)}</span>
-          <span class="detail-cond">${wmo.icon} ${escapeHtml(wmo.label)} · ${escapeHtml(tr('feelsLike'))} ${D.formatTemp(cur.apparent_temperature, state.tempUnit)}</span>
+          <span class="detail-cond">${wmo.svg} ${escapeHtml(wmo.label)} · ${escapeHtml(tr('feelsLike'))} ${D.formatTemp(cur.apparent_temperature, state.tempUnit)}</span>
         </div>
         <div class="detail-hero-right">
           <div class="detail-wind-main">${windPrimary} · ${compass}</div>
@@ -2656,9 +2647,9 @@
           </div>
           ${nearestHtml}
           <div class="activities-grid">
-            ${activities.map((a) => `<span class="activity-chip ${a.tone}">${a.icon} ${escapeHtml(tr(a.key))}: <strong>${escapeHtml(tr(a.ratingKey))}</strong></span>`).join('')}
+            ${activities.map((a) => `<span class="activity-chip ${a.tone}">${escapeHtml(tr(a.key))}: <strong>${escapeHtml(tr(a.ratingKey))}</strong></span>`).join('')}
           </div>
-          <div class="clothing-line">👕 <strong>${escapeHtml(tr('clothingTip'))}:</strong> ${escapeHtml(clothing)}</div>
+          <div class="clothing-line"><strong>${escapeHtml(tr('clothingTip'))}:</strong> ${escapeHtml(clothing)}</div>
         </div>
       </details>
       ${extraNote}
@@ -2696,8 +2687,8 @@
   function openGlossary(termKey) {
     const entry = S.GLOSSARY[termKey];
     if (!entry) return;
-    el.glossaryTitle.textContent = state.lang === 'el' ? entry.titleEl : entry.titleEn;
-    el.glossaryBody.textContent = state.lang === 'el' ? entry.bodyEl : entry.bodyEn;
+    el.glossaryTitle.textContent = entry.title;
+    el.glossaryBody.textContent = entry.body;
     el.glossaryPopover.classList.remove('hidden');
   }
 
@@ -2931,7 +2922,7 @@
     const text =
       `${ctx.title} (${ctx.sub})\n` +
       `Temp: ${D.formatTemp(cur.temperature_2m, state.tempUnit)} (Feels ${D.formatTemp(cur.apparent_temperature, state.tempUnit)})\n` +
-      `Wind: ${D.formatWind(cur.wind_speed_10m, state.windUnit)} ${I.compass(state.lang, cur.wind_direction_10m)} (Gusts ${D.formatWind(cur.wind_gusts_10m, state.windUnit)})\n` +
+      `Wind: ${D.formatWind(cur.wind_speed_10m, state.windUnit)} ${I.compass(cur.wind_direction_10m)} (Gusts ${D.formatWind(cur.wind_gusts_10m, state.windUnit)})\n` +
       `Humidity: ${cur.relative_humidity_2m}% · Dew Point: ${D.formatTemp(dp, state.tempUnit)} · Pressure: ${D.formatPressure(cur.pressure_msl ?? cur.surface_pressure, state.pressureUnit)}\n` +
       `Clouds: ${Math.round(cur.cloud_cover ?? 0)}% · Rain: ${D.formatRain(cur.precipitation ?? 0)}`;
     if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
@@ -2965,7 +2956,6 @@
     url.searchParams.set('z', map.getZoom().toFixed(2));
     url.searchParams.set('t', String(state.forecastIndex));
     url.searchParams.set('field', state.primaryField);
-    url.searchParams.set('lang', state.lang);
     if (navigator.clipboard) navigator.clipboard.writeText(url.toString()).catch(() => {});
     showAlert(tr('linkCopied'));
   }
@@ -3294,7 +3284,7 @@
     }
 
     const seq = ++activeSearchSeq;
-    const localHits = D.searchLocalPlaces(trimmed, state.stationData, state.lang);
+    const localHits = D.searchLocalPlaces(trimmed, state.stationData);
     if (localHits.length) {
       renderPlaceSearchResults(localHits);
     }
@@ -3478,17 +3468,6 @@
     btn.addEventListener('click', () => {
       state.layersTab = btn.getAttribute('data-ltab');
       syncStaticLabels();
-    });
-  });
-
-  el.langGroup.querySelectorAll('.seg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.lang = btn.getAttribute('data-lang');
-      savePrefs();
-      syncStaticLabels();
-      renderKeys();
-      renderAllDynamic();
-      renderHelpModalBody();
     });
   });
 
@@ -3951,8 +3930,8 @@
         el.cursorProbe.classList.add('hidden');
         return;
       }
-      const rainTxt = (cur.precipitation ?? 0) >= 0.1 ? ` · 🌧 ${D.formatRain(cur.precipitation)}` : '';
-      el.cursorProbe.textContent = `${ll.lat.toFixed(2)}°N ${ll.lng.toFixed(2)}°E · ${D.formatTemp(cur.temperature_2m, state.tempUnit)} · ${D.formatWind(cur.wind_speed_10m, state.windUnit)} ${I.compass(state.lang, cur.wind_direction_10m)} · ${D.formatPressure(cur.pressure_msl ?? cur.surface_pressure, state.pressureUnit)}${rainTxt}`;
+      const rainTxt = (cur.precipitation ?? 0) >= 0.1 ? ` · Rain ${D.formatRain(cur.precipitation)}` : '';
+      el.cursorProbe.textContent = `${ll.lat.toFixed(2)}°N ${ll.lng.toFixed(2)}°E · ${D.formatTemp(cur.temperature_2m, state.tempUnit)} · ${D.formatWind(cur.wind_speed_10m, state.windUnit)} ${I.compass(cur.wind_direction_10m)} · ${D.formatPressure(cur.pressure_msl ?? cur.surface_pressure, state.pressureUnit)}${rainTxt}`;
       el.cursorProbe.classList.remove('hidden');
     });
   });
@@ -4070,8 +4049,6 @@
   function applyUrlParams() {
     try {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang');
-      if (lang === 'en' || lang === 'el') state.lang = lang;
       const field = params.get('field');
       if (PRIMARY_FIELDS_ORDER.includes(field)) state.primaryField = field;
       const t = Number(params.get('t'));

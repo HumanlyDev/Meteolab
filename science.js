@@ -95,10 +95,8 @@
     if (lat >= 39.8 && lon >= 22.0 && lon <= 23.7 && dir >= 295 && dir <= 355) {
       return {
         id: 'vardaris',
-        nameEn: 'Vardaris',
-        nameEl: 'Βαρδάρης',
-        descEn: 'Cold, dry Axios valley wind over Macedonia',
-        descEl: 'Ψυχρός, ξηρός άνεμος κοιλάδας Αξιού'
+        name: 'Vardaris',
+        desc: 'Cold, dry Axios valley wind over Macedonia'
       };
     }
 
@@ -106,10 +104,8 @@
     if (lon >= 23.2 && (dir >= 340 || dir <= 58) && (rh == null || rh <= 74) && (m >= 5 && m <= 10 || windKt >= 16)) {
       return {
         id: 'meltemi',
-        nameEn: 'Meltemi',
-        nameEl: 'Μελτέμι',
-        descEn: 'Classic Aegean dry northerly etesian wind',
-        descEl: 'Κλασικός ξηρός βόρειος άνεμος Αιγαίου'
+        name: 'Meltemi',
+        desc: 'Classic Aegean dry northerly etesian wind'
       };
     }
 
@@ -117,10 +113,8 @@
     if (dir >= 205 && dir <= 255 && tempC != null && tempC >= 26 && (rh == null || rh <= 44)) {
       return {
         id: 'livas',
-        nameEn: 'Livas',
-        nameEl: 'Λίβας',
-        descEn: 'Hot, dry southwesterly föhn wind',
-        descEl: 'Θερμός και ξηρός νοτιοδυτικός άνεμος'
+        name: 'Livas',
+        desc: 'Hot, dry southwesterly föhn wind'
       };
     }
 
@@ -128,10 +122,8 @@
     if (dir >= 150 && dir <= 205) {
       return {
         id: 'notias',
-        nameEn: 'Notias / Ostria',
-        nameEl: 'Νοτιάς / Όστρια',
-        descEn: 'Mild, moisture-bearing southerly flow',
-        descEl: 'Ήπιος υγρός νότιος άνεμος'
+        name: 'Notias / Ostria',
+        desc: 'Mild, moisture-bearing southerly flow'
       };
     }
 
@@ -139,10 +131,8 @@
     if (lon < 23.0 && dir >= 290 && dir <= 340) {
       return {
         id: 'maistros',
-        nameEn: 'Maistros',
-        nameEl: 'Μαΐστρος',
-        descEn: 'Clear northwesterly Ionian sea breeze',
-        descEl: 'Δροσερός βορειοδυτικός άνεμος Ιονίου'
+        name: 'Maistros',
+        desc: 'Clear northwesterly Ionian sea breeze'
       };
     }
 
@@ -224,30 +214,22 @@
     const illuminationPct = Math.round(((1 - Math.cos(2 * Math.PI * frac)) / 2) * 100);
 
     let key = 'moonNew';
-    let icon = '🌑';
     if (frac >= 0.03 && frac < 0.22) {
       key = 'moonWaxCres';
-      icon = '🌒';
     } else if (frac >= 0.22 && frac < 0.28) {
       key = 'moonFirstQ';
-      icon = '🌓';
     } else if (frac >= 0.28 && frac < 0.47) {
       key = 'moonWaxGib';
-      icon = '🌔';
     } else if (frac >= 0.47 && frac < 0.53) {
       key = 'moonFull';
-      icon = '🌕';
     } else if (frac >= 0.53 && frac < 0.72) {
       key = 'moonWanGib';
-      icon = '🌖';
     } else if (frac >= 0.72 && frac < 0.78) {
       key = 'moonThirdQ';
-      icon = '🌗';
     } else if (frac >= 0.78 && frac < 0.97) {
       key = 'moonWanCres';
-      icon = '🌘';
     }
-    return { frac, illuminationPct, icon, key };
+    return { frac, illuminationPct, key };
   }
 
   function calcPressureTendency(series, idx) {
@@ -270,20 +252,20 @@
     if (!cur) return [];
     const hazards = [];
     if ((cur.wind_speed_10m ?? 0) >= 28 || (cur.wind_gusts_10m ?? 0) >= 35) {
-      hazards.push({ id: 'gale', key: 'hazGale', level: 'danger', icon: '💨' });
+      hazards.push({ id: 'gale', key: 'hazGale', level: 'danger' });
     }
     const wb = calcWetBulbC(cur.temperature_2m, cur.relative_humidity_2m);
     if ((cur.temperature_2m ?? 0) >= 35 || (wb != null && wb >= 27)) {
-      hazards.push({ id: 'heat', key: 'hazHeat', level: 'danger', icon: '🔥' });
+      hazards.push({ id: 'heat', key: 'hazHeat', level: 'danger' });
     }
     if ((cur.precipitation ?? 0) >= 6.0 || [95, 96, 99].includes(cur.weather_code)) {
-      hazards.push({ id: 'rain', key: 'hazRain', level: 'warn', icon: '⛈' });
+      hazards.push({ id: 'rain', key: 'hazRain', level: 'warn' });
     }
     if ((cur.temperature_2m ?? 99) <= 1.0 || [71, 73, 75, 77, 85, 86].includes(cur.weather_code)) {
-      hazards.push({ id: 'frost', key: 'hazFrost', level: 'warn', icon: '❄' });
+      hazards.push({ id: 'frost', key: 'hazFrost', level: 'warn' });
     }
     if (aqi && aqi.dust != null && aqi.dust >= 45) {
-      hazards.push({ id: 'dust', key: 'hazDust', level: 'warn', icon: '🏜' });
+      hazards.push({ id: 'dust', key: 'hazDust', level: 'warn' });
     }
     return hazards;
   }
@@ -296,8 +278,8 @@
     return { score, ratingKey: 'ratingPoor', tone: 'bad' };
   }
 
-  function calcActivityScores(cur, extras, category, lang = 'en') {
-    if (!cur) return { activities: [], clothing: '', summary: '' };
+  function calcActivityScores(cur, extras, category) {
+    if (!cur) return { activities: [], clothing: '' };
     const t = cur.temperature_2m ?? 18;
     const feels = cur.apparent_temperature ?? t;
     const wind = cur.wind_speed_10m ?? 0;
@@ -342,11 +324,11 @@
     if (wind > 25) star -= 15;
 
     const activities = [
-      { id: 'school', key: 'actSchool', icon: '🏫', ..._scoreToTier(clamp(Math.round(school), 0, 100)) },
-      { id: 'sailing', key: 'actSailing', icon: '⛵', ..._scoreToTier(clamp(Math.round(sailing), 0, 100)) },
-      { id: 'beach', key: 'actBeach', icon: '🏖', ..._scoreToTier(clamp(Math.round(beach), 0, 100)) },
-      { id: 'outdoor', key: 'actOutdoor', icon: '🥾', ..._scoreToTier(clamp(Math.round(outdoor), 0, 100)) },
-      { id: 'star', key: 'actStargazing', icon: '✨', ..._scoreToTier(clamp(Math.round(star), 0, 100)) }
+      { id: 'school', key: 'actSchool', ..._scoreToTier(clamp(Math.round(school), 0, 100)) },
+      { id: 'sailing', key: 'actSailing', ..._scoreToTier(clamp(Math.round(sailing), 0, 100)) },
+      { id: 'beach', key: 'actBeach', ..._scoreToTier(clamp(Math.round(beach), 0, 100)) },
+      { id: 'outdoor', key: 'actOutdoor', ..._scoreToTier(clamp(Math.round(outdoor), 0, 100)) },
+      { id: 'star', key: 'actStargazing', ..._scoreToTier(clamp(Math.round(star), 0, 100)) }
     ];
 
     if (category === 'School') {
@@ -359,28 +341,18 @@
 
     // Clothing recommendation
     let clothing = '';
-    if (lang === 'el') {
-      if (feels < 8) clothing = 'Ζεστό παλτό & αντιανεμικό';
-      else if (feels < 15) clothing = 'Μπουφάν ή ελαφρύ τζάκετ';
-      else if (feels < 22) clothing = 'Μακρυμάνικο ή στρώσεις';
-      else if (feels < 29) clothing = 'Ελαφριά, άνετα ρούχα';
-      else clothing = 'Καπέλο, αντηλιακό & νερό';
-      if (rain >= 0.3) clothing += ' + ομπρέλα/αδιάβροχο';
-      else if (wind >= 18) clothing += ' + αντιανεμικό';
-    } else {
-      if (feels < 8) clothing = 'Warm coat & windproof layer';
-      else if (feels < 15) clothing = 'Jacket or light sweater';
-      else if (feels < 22) clothing = 'Light layers or long sleeves';
-      else if (feels < 29) clothing = 'Breathable light clothing';
-      else clothing = 'Sunscreen, hat & hydration';
-      if (rain >= 0.3) clothing += ' + rain shell';
-      else if (wind >= 18) clothing += ' + windbreaker';
-    }
+    if (feels < 8) clothing = 'Warm coat & windproof layer';
+    else if (feels < 15) clothing = 'Jacket or light sweater';
+    else if (feels < 22) clothing = 'Light layers or long sleeves';
+    else if (feels < 29) clothing = 'Breathable light clothing';
+    else clothing = 'Sunscreen, hat & hydration';
+    if (rain >= 0.3) clothing += ' + rain shell';
+    else if (wind >= 18) clothing += ' + windbreaker';
 
     return { activities, clothing };
   }
 
-  function buildForecastDigest(series, idx, lang = 'en') {
+  function buildForecastDigest(series, idx) {
     if (!Array.isArray(series) || !series.length) return '';
     const slice = series.slice(idx, Math.min(series.length, idx + 24));
     if (!slice.length) return '';
@@ -406,14 +378,9 @@
       }
     });
 
-    const summary =
-      lang === 'el'
-        ? `Επόμενες 24ω: ${Math.round(tMin)}°–${Math.round(tMax)}°C, άνεμος έως ${Math.round(peakWind)} kt${
-            firstRainOff !== null ? `, βροχή από +${firstRainOff}ω` : ', χωρίς αξιόλογη βροχή'
-          }.`
-        : `Next 24h: ${Math.round(tMin)}°–${Math.round(tMax)}°C, winds peaking near ${Math.round(peakWind)} kt${
-            firstRainOff !== null ? `, rain around +${firstRainOff}h` : ', staying mostly dry'
-          }.`;
+    const summary = `Next 24h: ${Math.round(tMin)}°–${Math.round(tMax)}°C, winds peaking near ${Math.round(peakWind)} kt${
+      firstRainOff !== null ? `, rain around +${firstRainOff}h` : ', staying mostly dry'
+    }.`;
 
     return {
       summary,
@@ -428,46 +395,32 @@
 
   const GLOSSARY = {
     dewPoint: {
-      titleEn: 'Dew Point Temperature',
-      titleEl: 'Σημείο Δρόσου',
-      bodyEn: 'The temperature air must cool to for water vapor to condense into dew or fog. Under 16°C feels fresh; over 20°C feels muggy.',
-      bodyEl: 'Η θερμοκρασία στην οποία οι υδρατμοί συμπυκνώνονται. Κάτω από 16°C είναι ευχάριστα· πάνω από 20°C η αίσθηση είναι βαριά.'
+      title: 'Dew Point Temperature',
+      body: 'The temperature air must cool to for water vapor to condense into dew or fog. Under 16°C feels fresh; over 20°C feels muggy.'
     },
     wetBulb: {
-      titleEn: 'Wet-Bulb Temperature',
-      titleEl: 'Θερμοκρασία Υγρού Βολβού',
-      bodyEn: 'Lowest temperature achievable by evaporative cooling. Above 26–28°C significantly limits the body’s ability to cool down via sweat.',
-      bodyEl: 'Η χαμηλότερη θερμοκρασία μέσω εξάτμισης. Τιμές άνω των 26–28°C δυσκολεύουν τη φυσική ψύξη του σώματος.'
+      title: 'Wet-Bulb Temperature',
+      body: 'Lowest temperature achievable by evaporative cooling. Above 26–28°C significantly limits the body’s ability to cool down via sweat.'
     },
     cloudBase: {
-      titleEn: 'Cloud Base (LCL)',
-      titleEl: 'Βάση Νεφών (LCL)',
-      bodyEn: 'Lifting Condensation Level estimated from surface temperature and dew point (~125 m per °C spread). Useful for mountain hikers and pilots.',
-      bodyEl: 'Εκτιμώμενο ύψος σχηματισμού νεφών (~125 m ανά °C διαφοράς T−Td). Χρήσιμο για ορειβασία και πτήσεις.'
+      title: 'Cloud Base (LCL)',
+      body: 'Lifting Condensation Level estimated from surface temperature and dew point (~125 m per °C spread). Useful for mountain hikers and pilots.'
     },
     pressure: {
-      titleEn: 'Sea-Level Pressure & Isobars',
-      titleEl: 'Ατμοσφαιρική Πίεση & Ισοβαρείς',
-      bodyEn: 'Lines connect equal MSL pressure (hPa). Tightly packed isobars signal strong pressure gradients and brisk winds.',
-      bodyEl: 'Γραμμές ίσης πίεσης (hPa). Πυκνές ισοβαρείς σημαίνουν απότομη βαροβαθμίδα και ισχυρούς ανέμους.'
+      title: 'Sea-Level Pressure & Isobars',
+      body: 'Lines connect equal MSL pressure (hPa). Tightly packed isobars signal strong pressure gradients and brisk winds.'
     },
     fireRisk: {
-      titleEn: 'Greek Fire Weather Risk (1–5)',
-      titleEl: 'Δείκτης Κινδύνου Πυρκαγιάς (1–5)',
-      bodyEn: 'Combines high temperature, low relative humidity, wind speed + gusts, and rain suppression to estimate wildfire spread potential.',
-      bodyEl: 'Συνδυάζει υψηλή θερμοκρασία, χαμηλή υγρασία, άνεμο/ριπές και απουσία βροχής για εκτίμηση εξάπλωσης πυρκαγιάς.'
+      title: 'Greek Fire Weather Risk (1–5)',
+      body: 'Combines high temperature, low relative humidity, wind speed + gusts, and rain suppression to estimate wildfire spread potential.'
     },
     saharanDust: {
-      titleEn: 'Saharan Dust Concentration',
-      titleEl: 'Αφρικανική Σκόνη (μg/m³)',
-      bodyEn: 'Airborne mineral dust transported from North Africa by southerly winds. Values above 45 μg/m³ create hazy skies and poorer air quality.',
-      bodyEl: 'Μεταφορά σκόνης από τη Β. Αφρική με νοτιάδες. Τιμές άνω των 45 μg/m³ θολώνουν την ατμόσφαιρα.'
+      title: 'Saharan Dust Concentration',
+      body: 'Airborne mineral dust transported from North Africa by southerly winds. Values above 45 \u00B5g/m³ create hazy skies and poorer air quality.'
     },
     beaufort: {
-      titleEn: 'Beaufort Wind Scale',
-      titleEl: 'Κλίμακα Μποφόρ',
-      bodyEn: 'Empirical scale (0–12 Bf) relating wind speed to observed sea and land effects. In Greece, 6 Bf (~22–27 kt) affects small craft.',
-      bodyEl: 'Εμπειρική κλίμακα (0–12 Bf). Στην Ελλάδα, άνεμοι 6+ Bf (~22–27 kt) επηρεάζουν τη ναυσιπλοΐα.'
+      title: 'Beaufort Wind Scale',
+      body: 'Empirical scale (0–12 Bf) relating wind speed to observed sea and land effects. In Greece, 6 Bf (~22–27 kt) affects small craft.'
     }
   };
 

@@ -33,8 +33,8 @@ Press `Ctrl + C` in the terminal whenever you want to stop the server.
 
 - **48-Hour Live Forecast:** Drag the bottom slider or press `Space` to animate temperature, wind, clouds, rain, pressure isobars, and fire risk.
 - **Click Anywhere:** Click any of the 64 Greek stations or any spot on the map for **Overview** metrics, a scrubbable **48h Chart**, **7-Day & Astronomy**, air quality/dust, and sea waves.
-- **Search (`/`):** Search cities, islands, schools (e.g. `DES`), Greek names (`Αθήνα`), or paste coordinates (`37.8292, 23.8819`).
-- **Quick Controls:** Switch wind/temp units (`kt`/`km/h`, `°C`/`°F`), toggle English/Greek (`EN`/`ΕΛ`), open **Layers**, **Extremes (`⚡`)**, **Compare (`⇄`)**, or press `?` for shortcuts.
+- **Search (`/`):** Search cities, islands, schools (e.g. `DES`, `athina`), or paste coordinates (`37.8292, 23.8819`).
+- **Quick Controls:** Switch wind/temp units (`kt`/`km/h`, `°C`/`°F`), open **Layers**, **Extremes**, **Compare**, or press `?` for shortcuts.
 - **Offline Demo:** No internet? Open **Layers → Demo** to try the full app with a built-in Meltemi dataset.
 
 ---

@@ -29,6 +29,18 @@ REQUIRED_FILES = [
     "HOW_TO_RUN_ON_MAC.md",
 ]
 
+TEXT_AND_DOC_FILES = [
+    "index.html",
+    "styles.css",
+    "i18n.js",
+    "science.js",
+    "data.js",
+    "app.js",
+    "README.md",
+    "HOW_TO_RUN_ON_MAC.md",
+    "IMPROVEMENTS.md",
+]
+
 DYNAMIC_IDS_ALLOWLIST = {"meteogram-svg", "btn-clear-location", "btn-clear-recent"}
 
 
@@ -51,22 +63,30 @@ def check_dom_ids():
     assert not missing_ids, f"IDs referenced in app.js missing from index.html: {missing_ids}"
 
 
-def check_i18n_parity():
+def check_english_only_and_no_emojis():
     i18n_js = read_text("i18n.js")
-    en_block = re.search(r"\ben:\s*\{(.*?)\n\s*\},\s*\n\s*el:\s*\{", i18n_js, re.S)
-    el_block = re.search(r"\bel:\s*\{(.*?)\n\s*\}\s*\n\s*\};", i18n_js, re.S)
-    assert en_block and el_block, "Could not parse en/el blocks in i18n.js"
+    en_block = re.search(r"\ben:\s*\{(.*?)\n\s*\}\s*\n\s*\};", i18n_js, re.S)
+    assert en_block, "Could not parse en block in i18n.js"
+    assert not re.search(r"\bel:\s*\{", i18n_js), "Found unexpected Greek 'el' block in i18n.js"
 
     en_keys = set(re.findall(r"^\s*([a-zA-Z0-9_]+)\s*:", en_block.group(1), re.M))
-    el_keys = set(re.findall(r"^\s*([a-zA-Z0-9_]+)\s*:", el_block.group(1), re.M))
-    assert len(en_keys) >= 120, f"Expected >=120 i18n keys, got {len(en_keys)}"
-    assert en_keys == el_keys, f"i18n mismatch: en-el={sorted(en_keys - el_keys)}, el-en={sorted(el_keys - en_keys)}"
+    assert len(en_keys) >= 110, f"Expected >=110 English keys in i18n.js, got {len(en_keys)}"
+
+    emoji_re = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u23E9-\u23FA\uFE0F]")
+    greek_re = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]")
+
+    for rel in TEXT_AND_DOC_FILES:
+        content = read_text(rel)
+        emojis = emoji_re.findall(content)
+        greeks = greek_re.findall(content)
+        assert not emojis, f"Emojis found in {rel}: {emojis[:10]}"
+        assert not greeks, f"Greek characters found in {rel}: {greeks[:10]}"
 
 
 def check_data_catalog():
     data_js = read_text("data.js")
     station_matches = re.findall(
-        r"\{\s*id:\s*'([^']+)'\s*,\s*name:\s*[^,]+,\s*nameEl:\s*[^,]+,\s*region:\s*[^,]+,\s*lat:\s*([0-9.]+),\s*lon:\s*([0-9.]+)",
+        r"\{\s*id:\s*'([^']+)'\s*,\s*name:\s*[^,]+,\s*region:\s*[^,]+,\s*lat:\s*([0-9.]+),\s*lon:\s*([0-9.]+)",
         data_js,
     )
     assert len(station_matches) >= 60, f"Expected >=60 stations, found {len(station_matches)}"
@@ -145,7 +165,7 @@ def main():
     checks = [
         ("Required files", check_required_files),
         ("DOM ID parity", check_dom_ids),
-        ("i18n EN/EL key parity", check_i18n_parity),
+        ("English-only & zero emojis", check_english_only_and_no_emojis),
         ("64+ stations & 80+ places bounds", check_data_catalog),
         ("PWA manifest & 100 improvements", check_manifest_and_improvements),
         ("Local HTTP server & MIME types", check_http_server),
